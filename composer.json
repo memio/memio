@@ -28,7 +28,7 @@
         "memio/pretty-printer": "^4.0@alpha",
         "memio/twig-template-engine": "^4.0@alpha",
         "memio/validator": "^4.0@alpha",
-        "php": "^7.4 || ^8.0"
+        "php": "^8.0"
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.0",
