@@ -23,9 +23,7 @@ return RectorConfig::configure()
     ])
     ->withSets([
         // —— PHP ——————————————————————————————————————————————————————————————
-        SetList::PHP_72,
-        SetList::PHP_73,
-        SetList::PHP_74,
+        SetList::PHP_80,
     ])
     ->withRules([
     ]);
