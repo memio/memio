@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -18,7 +20,7 @@ use Memio\Model\Property;
 
 class PropertyCollectionTest extends PrettyPrinterTestCase
 {
-    public function testZeroProperties()
+    public function testZeroProperties(): void
     {
         $properties = [];
 
@@ -27,7 +29,7 @@ class PropertyCollectionTest extends PrettyPrinterTestCase
         $this->assertSame('', $generatedCode);
     }
 
-    public function testOneProperty()
+    public function testOneProperty(): void
     {
         $properties = [
             new Property('dateTime'),
@@ -38,7 +40,7 @@ class PropertyCollectionTest extends PrettyPrinterTestCase
         $this->assertExpectedCode($generatedCode);
     }
 
-    public function testThreeProperties()
+    public function testThreeProperties(): void
     {
         $properties = [
             new Property('dateTime'),
@@ -51,17 +53,19 @@ class PropertyCollectionTest extends PrettyPrinterTestCase
         $this->assertExpectedCode($generatedCode);
     }
 
-    public function testPhpdocProperties()
+    public function testPhpdocProperties(): void
     {
         $properties = [
             (new Property('myString'))
-                ->setPhpdoc((new PropertyPhpdoc())
-                    ->setVariableTag(new VariableTag('string'))
+                ->setPhpdoc(
+                    (new PropertyPhpdoc())
+                    ->setVariableTag(new VariableTag('string')),
                 ),
             new Property('dateTime'),
             (new Property('arrayObject'))
-                ->setPhpdoc((new PropertyPhpdoc())
-                    ->setVariableTag(new VariableTag('array'))
+                ->setPhpdoc(
+                    (new PropertyPhpdoc())
+                    ->setVariableTag(new VariableTag('array')),
                 ),
             new Property('isEnabled'),
         ];

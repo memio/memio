@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -29,7 +31,7 @@ class FileTest extends PrettyPrinterTestCase
     public const AUTHOR_NAME = 'Loïc Chardonnet';
     public const AUTHOR_EMAIL = 'loic.chardonnet@gmail.com';
 
-    public function testEmpty()
+    public function testEmpty(): void
     {
         $file = (new File(self::FILENAME))
             ->setStructure(new Objekt(self::FULLY_QUALIFIED_NAME))
@@ -40,7 +42,7 @@ class FileTest extends PrettyPrinterTestCase
         $this->assertExpectedCode($generatedCode);
     }
 
-    public function testWithLicense()
+    public function testWithLicense(): void
     {
         $file = (new File(self::FILENAME))
             ->setLicensePhpdoc(new LicensePhpdoc(self::PROJECT_NAME, self::AUTHOR_NAME, self::AUTHOR_EMAIL))
@@ -53,24 +55,26 @@ class FileTest extends PrettyPrinterTestCase
         $this->assertExpectedCode($generatedCode);
     }
 
-    public function testFull()
+    public function testFull(): void
     {
         $file = (new File(self::FILENAME))
             ->addFullyQualifiedName(new FullyQualifiedName('DateTime'))
 
-            ->setStructure((new Objekt(self::FULLY_QUALIFIED_NAME))
+            ->setStructure(
+                (new Objekt(self::FULLY_QUALIFIED_NAME))
                 ->addConstant(new Constant('FIRST_CONSTANT', '0'))
                 ->addConstant(new Constant('SECOND_CONSTANT', "'meh'"))
 
                 ->addProperty(new Property('firstProperty'))
                 ->addProperty(new Property('secondProperty'))
 
-                ->addMethod((new Method('firstMethod'))
+                ->addMethod(
+                    (new Method('firstMethod'))
                     ->addArgument(new Argument('DateTime', 'firstArgument'))
                     ->addArgument(new Argument('array', 'secondArgument'))
-                    ->addArgument(new Argument('mixed', 'thirdArgument'))
+                    ->addArgument(new Argument('mixed', 'thirdArgument')),
                 )
-                ->addMethod(new Method('secondMethod'))
+                ->addMethod(new Method('secondMethod')),
             );
 
         $generatedCode = $this->prettyPrinter->generateCode($file);

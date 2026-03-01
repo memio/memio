@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -16,7 +18,7 @@ use Memio\Model\Phpdoc\DeprecationTag;
 
 class DeprecationTagTest extends PrettyPrinterTestCase
 {
-    public function testTagOnly()
+    public function testTagOnly(): void
     {
         $apiTag = new DeprecationTag();
 
@@ -25,7 +27,7 @@ class DeprecationTagTest extends PrettyPrinterTestCase
         $this->assertSame('@deprecated', $generatedCode);
     }
 
-    public function testTagWithVersion()
+    public function testTagWithVersion(): void
     {
         $apiTag = new DeprecationTag('v2.1');
 
@@ -34,7 +36,7 @@ class DeprecationTagTest extends PrettyPrinterTestCase
         $this->assertSame('@deprecated v2.1', $generatedCode);
     }
 
-    public function testTagWithVersionAndDescription()
+    public function testTagWithVersionAndDescription(): void
     {
         $apiTag = new DeprecationTag('v2.1', 'Use Object#method instead');
 

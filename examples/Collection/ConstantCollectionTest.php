@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -16,7 +18,7 @@ use Memio\Model\Constant;
 
 class ConstantCollectionTest extends PrettyPrinterTestCase
 {
-    public function testZeroConstants()
+    public function testZeroConstants(): void
     {
         $constants = [];
 
@@ -25,7 +27,7 @@ class ConstantCollectionTest extends PrettyPrinterTestCase
         $this->assertSame('', $generatedCode);
     }
 
-    public function testOneConstant()
+    public function testOneConstant(): void
     {
         $constants = [
             new Constant('MY_CONSTANT', '0'),
@@ -36,7 +38,7 @@ class ConstantCollectionTest extends PrettyPrinterTestCase
         $this->assertExpectedCode($generatedCode);
     }
 
-    public function testThreeConstants()
+    public function testThreeConstants(): void
     {
         $constants = [
             new Constant('FIRST_CONSTANT', '0'),

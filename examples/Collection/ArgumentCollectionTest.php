@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -16,7 +18,7 @@ use Memio\Model\Argument;
 
 class ArgumentCollectionTest extends PrettyPrinterTestCase
 {
-    public function testZeroArguments()
+    public function testZeroArguments(): void
     {
         $arguments = [];
 
@@ -25,7 +27,7 @@ class ArgumentCollectionTest extends PrettyPrinterTestCase
         $this->assertSame('', $generatedCode);
     }
 
-    public function testOneArgument()
+    public function testOneArgument(): void
     {
         $arguments = [
             new Argument('bool', 'isObject'),
@@ -36,7 +38,7 @@ class ArgumentCollectionTest extends PrettyPrinterTestCase
         $this->assertSame('bool $isObject', $generatedCode);
     }
 
-    public function testThreeArguments()
+    public function testThreeArguments(): void
     {
         $arguments = [
             new Argument('SplFileInfo', 'file'),
@@ -49,7 +51,7 @@ class ArgumentCollectionTest extends PrettyPrinterTestCase
         $this->assertSame('SplFileInfo $file, string $newLine, int $lineNumber', $generatedCode);
     }
 
-    public function testTooManyArgumentsToBeOnOneLine()
+    public function testTooManyArgumentsToBeOnOneLine(): void
     {
         $arguments = [];
         for ($i = 1; $i < 12; ++$i) {
@@ -61,7 +63,7 @@ class ArgumentCollectionTest extends PrettyPrinterTestCase
         $this->assertExpectedCode($generatedCode);
     }
 
-    public function testRestrictInlineLength()
+    public function testRestrictInlineLength(): void
     {
         $arguments = [];
         for ($i = 1; $i < 9; ++$i) {

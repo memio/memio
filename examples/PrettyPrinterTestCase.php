@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -23,7 +25,7 @@ class PrettyPrinterTestCase extends TestCase
         $this->prettyPrinter = Build::prettyPrinter();
     }
 
-    protected function assertExpectedCode($generatedCode)
+    protected function assertExpectedCode($generatedCode): void
     {
         $trace = debug_backtrace();
         $testFqcn = $trace[1]['class'];

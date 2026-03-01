@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -17,7 +19,7 @@ use Memio\Model\Property;
 
 class PropertyTest extends PrettyPrinterTestCase
 {
-    public function testSimpleOne()
+    public function testSimpleOne(): void
     {
         $property = new Property('dateTime');
 
@@ -26,11 +28,12 @@ class PropertyTest extends PrettyPrinterTestCase
         $this->assertSame('    private $dateTime;', $generatedCode);
     }
 
-    public function testWithPhpdoc()
+    public function testWithPhpdoc(): void
     {
         $property = (new Property('myClass'))
-            ->setPhpdoc((new PropertyPhpdoc())
-                ->setVariableTag(new VariableTag('Memio\Memio\MyClass'))
+            ->setPhpdoc(
+                (new PropertyPhpdoc())
+                ->setVariableTag(new VariableTag('Memio\Memio\MyClass')),
             )
         ;
 
@@ -39,7 +42,7 @@ class PropertyTest extends PrettyPrinterTestCase
         $this->assertExpectedCode($generatedCode);
     }
 
-    public function testPublicVisibility()
+    public function testPublicVisibility(): void
     {
         $property = (new Property('dto'))
             ->makePublic()
@@ -50,7 +53,7 @@ class PropertyTest extends PrettyPrinterTestCase
         $this->assertSame('    public $dto;', $generatedCode);
     }
 
-    public function testProtectedVisibility()
+    public function testProtectedVisibility(): void
     {
         $property = (new Property('inheritanceIsBad'))
             ->makeProtected()
@@ -61,7 +64,7 @@ class PropertyTest extends PrettyPrinterTestCase
         $this->assertSame('    protected $inheritanceIsBad;', $generatedCode);
     }
 
-    public function testStatic()
+    public function testStatic(): void
     {
         $property = (new Property('property'))
             ->makeStatic()
@@ -72,7 +75,7 @@ class PropertyTest extends PrettyPrinterTestCase
         $this->assertSame('    private static $property;', $generatedCode);
     }
 
-    public function testDefaultValue()
+    public function testDefaultValue(): void
     {
         $property = (new Property('property'))
             ->setDefaultValue("'default'")

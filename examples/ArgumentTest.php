@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -15,7 +17,7 @@ use Memio\Model\Argument;
 
 class ArgumentTest extends PrettyPrinterTestCase
 {
-    public function testNonTypeHinted()
+    public function testNonTypeHinted(): void
     {
         $argument = new Argument('mixed', 'filename');
 
@@ -24,7 +26,7 @@ class ArgumentTest extends PrettyPrinterTestCase
         $this->assertSame('$filename', $generatedCode);
     }
 
-    public function testArray()
+    public function testArray(): void
     {
         $argument = new Argument('array', 'parameters');
 
@@ -33,7 +35,7 @@ class ArgumentTest extends PrettyPrinterTestCase
         $this->assertSame('array $parameters', $generatedCode);
     }
 
-    public function testCallable()
+    public function testCallable(): void
     {
         $argument = new Argument('callable', 'factory');
 
@@ -42,7 +44,7 @@ class ArgumentTest extends PrettyPrinterTestCase
         $this->assertSame('callable $factory', $generatedCode);
     }
 
-    public function testObject()
+    public function testObject(): void
     {
         $argument = new Argument('DateTime', 'dateTime');
 
@@ -51,7 +53,7 @@ class ArgumentTest extends PrettyPrinterTestCase
         $this->assertSame('DateTime $dateTime', $generatedCode);
     }
 
-    public function testDefaultNullValueForObject()
+    public function testDefaultNullValueForObject(): void
     {
         $argument = (new Argument('DateTime', 'dateTime'))
             ->setDefaultValue('null')
@@ -62,7 +64,7 @@ class ArgumentTest extends PrettyPrinterTestCase
         $this->assertSame('DateTime $dateTime = null', $generatedCode);
     }
 
-    public function testDefaultStringValueForObject()
+    public function testDefaultStringValueForObject(): void
     {
         $argument = (new Argument('string', 'status'))
             ->setDefaultValue('"A"')
@@ -73,7 +75,7 @@ class ArgumentTest extends PrettyPrinterTestCase
         $this->assertSame('string $status = "A"', $generatedCode);
     }
 
-    public function testDefaultConstantValueForObject()
+    public function testDefaultConstantValueForObject(): void
     {
         $argument = (new Argument('string', 'status'))
             ->setDefaultValue('self::DEFAULT_STATUS')

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -20,7 +22,7 @@ class LicensePhpdocTest extends PrettyPrinterTestCase
     public const AUTHOR_NAME = 'Loïc Chardonnet';
     public const AUTHOR_EMAIL = 'loic.chardonnet@gmail.com';
 
-    public function testSimpleOne()
+    public function testSimpleOne(): void
     {
         $license = new LicensePhpdoc(self::PROJECT_NAME, self::AUTHOR_NAME, self::AUTHOR_EMAIL);
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -17,7 +19,7 @@ use Memio\Model\Method;
 
 class MethodCollectionTest extends PrettyPrinterTestCase
 {
-    public function testZeroMethods()
+    public function testZeroMethods(): void
     {
         $methods = [];
 
@@ -26,7 +28,7 @@ class MethodCollectionTest extends PrettyPrinterTestCase
         $this->assertSame('', $generatedCode);
     }
 
-    public function testOneMethod()
+    public function testOneMethod(): void
     {
         $methods = [
             new Method('__construct'),
@@ -37,7 +39,7 @@ class MethodCollectionTest extends PrettyPrinterTestCase
         $this->assertExpectedCode($generatedCode);
     }
 
-    public function testThreeMethods()
+    public function testThreeMethods(): void
     {
         $methods = [
             (new Method('__construct'))
