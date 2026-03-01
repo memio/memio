@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 4.0.0-alpha2: PHP 8.0 requirement
+
+Dropped support for PHP <8.0
+
 ## 4.0.0-alpha1: PHP 7.4 requirement, nullable and return typehints
 
 * dropped support for PHP < 7.4
