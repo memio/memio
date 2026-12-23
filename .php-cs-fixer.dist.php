@@ -35,8 +35,8 @@ $finder = (new PhpCsFixer\Finder())
 return (new PhpCsFixer\Config())
     ->setRules([
         '@Symfony' => true,
-        '@PHP80Migration' => true,
-        '@PHP80Migration:risky' => true,
+        '@PHP8x0Migration' => true,
+        '@PHP8x0Migration:risky' => true,
 
         // [Symfony] defaults to `['arrays']`, we add `arguments` and `parameters` (PHP 8.0)
         'trailing_comma_in_multiline' => ['elements' => ['arrays', 'arguments', 'parameters']],

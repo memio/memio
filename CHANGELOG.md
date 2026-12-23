@@ -12,6 +12,7 @@ Dropped support for PHP <8.0
 * fixed HTML escaping of the generated code (e.g. `&#039;` instead of `'`)
 * fixed default values set to `0`, which weren't printed
 * fixed ObjectArgumentCanOnlyDefaultToNull constraint, which was checked against classes instead of arguments
+* upgraded dev tooling (PHP CS Fixer 3, PHPStan 2, Rector 2, PHPUnit 9.6)
 
 ## 4.0.0-alpha1: PHP 7.4 requirement, nullable and return typehints
 
