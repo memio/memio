@@ -23,11 +23,11 @@
         "psr-4": { "Memio\\Memio\\Examples\\": "examples" }
     },
     "require": {
-        "memio/linter": "^4.0@alpha",
-        "memio/model": "^4.0@alpha",
-        "memio/pretty-printer": "^4.0@alpha",
-        "memio/twig-template-engine": "^4.0@alpha",
-        "memio/validator": "^4.0@alpha",
+        "memio/linter": "^4.0.0-alpha2",
+        "memio/model": "^4.0.0-alpha3",
+        "memio/pretty-printer": "^4.0.0-alpha2",
+        "memio/twig-template-engine": "^4.0.0-alpha2",
+        "memio/validator": "^4.0.0-alpha2",
         "php": "^8.0"
     },
     "require-dev": {
@@ -36,5 +36,10 @@
         "phpunit/phpunit": "^8.5",
         "rector/rector": "^1.2.10",
         "rector/swiss-knife": "^2.3"
+    },
+    "config": {
+        "audit": {
+            "block-insecure": false
+        }
     }
 }

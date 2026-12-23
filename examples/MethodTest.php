@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Memio\Memio\Examples;
 
 use Memio\Model\Argument;
+use Memio\Model\Attribute;
 use Memio\Model\Method;
 use Memio\Model\Phpdoc\MethodPhpdoc;
 use Memio\Model\Phpdoc\ParameterTag;
@@ -170,5 +171,62 @@ class MethodTest extends PrettyPrinterTestCase
         $generatedCode = $this->prettyPrinter->generateCode($method);
 
         $this->assertSame('    public abstract function method();', $generatedCode);
+    }
+
+    public function testFinal(): void
+    {
+        $method = (new Method('isEnabled'))
+            ->makeFinal()
+        ;
+
+        $generatedCode = $this->prettyPrinter->generateCode($method);
+
+        $this->assertExpectedCode($generatedCode);
+    }
+
+    public function testWithStaticReturnType(): void
+    {
+        $method = (new Method('create'))
+            ->makeStatic()
+            ->setReturnType('static')
+        ;
+
+        $generatedCode = $this->prettyPrinter->generateCode($method);
+
+        $this->assertExpectedCode($generatedCode);
+    }
+
+    public function testWithUnionReturnType(): void
+    {
+        $method = (new Method('find'))
+            ->setReturnType('Vendor\Project\User|null')
+        ;
+
+        $generatedCode = $this->prettyPrinter->generateCode($method);
+
+        $this->assertExpectedCode($generatedCode);
+    }
+
+    public function testWithAttribute(): void
+    {
+        $method = (new Method('list'))
+            ->addAttribute((new Attribute('Route'))->setArguments("'/users', name: \"users\""))
+        ;
+
+        $generatedCode = $this->prettyPrinter->generateCode($method);
+
+        $this->assertExpectedCode($generatedCode);
+    }
+
+    public function testWithPromotedArguments(): void
+    {
+        $method = (new Method('__construct'))
+            ->addArgument((new Argument('Vendor\Project\Mailer', 'mailer'))->makePrivate())
+            ->addArgument((new Argument('?bool', 'debug'))->makeProtected())
+        ;
+
+        $generatedCode = $this->prettyPrinter->generateCode($method);
+
+        $this->assertExpectedCode($generatedCode);
     }
 }

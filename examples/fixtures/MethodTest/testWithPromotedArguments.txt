@@ -1,0 +1,3 @@
+    public function __construct(private Mailer $mailer, protected ?bool $debug)
+    {
+    }

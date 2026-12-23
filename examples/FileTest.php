@@ -81,4 +81,16 @@ class FileTest extends PrettyPrinterTestCase
 
         $this->assertExpectedCode($generatedCode);
     }
+
+    public function testWithoutStrictTypes(): void
+    {
+        $file = (new File(self::FILENAME))
+            ->removeStrict()
+            ->setStructure(new Objekt(self::FULLY_QUALIFIED_NAME))
+        ;
+
+        $generatedCode = $this->prettyPrinter->generateCode($file);
+
+        $this->assertExpectedCode($generatedCode);
+    }
 }

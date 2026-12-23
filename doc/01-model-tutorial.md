@@ -32,7 +32,8 @@ $filename = new Argument('string', 'filename');
 echo $prettyPrinter->generateCode($filename);
 ```
 
-> **Note**: the following types are accepted: string, bool, int, double, callable, resource, array, null, mixed.
+> **Note**: the following types are accepted: string, bool, int, float, callable, resource, array, null, mixed,
+> iterable, object, false, void, self, static, parent.
 > If something else is given, Memio will consider it as an object.
 
 This should print the following:
@@ -172,13 +173,13 @@ This will output:
 
 ```php
     public function it_is_a_very_long_method(
-        $argument1,
-        $argument2,
-        $argument3,
-        $argument4,
-        $argument5,
-        $argument6,
-        $argument7
+        mixed $argument1,
+        mixed $argument2,
+        mixed $argument3,
+        mixed $argument4,
+        mixed $argument5,
+        mixed $argument6,
+        mixed $argument7
     ) {
     }
 ```
@@ -194,7 +195,7 @@ Memio assumes a few things by default:
 This can be customized:
 
 ```php
-$superObject = (new Object())
+$superObject = (new Objekt())
     ->makeAbstract() // can be cancelled with removeAbstract()
     ->makeFinal() // can be cancelled with removeFinal()
 ;
@@ -240,7 +241,7 @@ This will output:
 ## 8. Generating Class and Interface
 
 In PHP, `class` and `interface` are two reserved keywords. In order to be able to
-have Models describing those, Memio provides respectively `Object` and `Contract`.
+have Models describing those, Memio provides respectively `Objekt` and `Contract`.
 
 Here's an example of interface generation:
 
@@ -266,7 +267,7 @@ interface MyInterface extends MyParentInterface
 {
     const MY_CONSTANT = 42;
 
-    public function myMethod($myArgument);
+    public function myMethod(mixed $myArgument);
 }
 ```
 
@@ -280,7 +281,7 @@ Finally, we can generate a whole `File`:
 ```php
 $myFile = (new File('src/Vendor/Project/MyObject'))
     ->addFullyQualifiedName($myContract->getFullyQualifiedName())
-    ->setStructure((new Object('Vendor\Project\MyObject'))
+    ->setStructure((new Objekt('Vendor\Project\MyObject'))
         ->implement($myContract)
         ->addMethod($myMethod)
     )
@@ -294,13 +295,15 @@ This will output:
 ```php
 <?php
 
+declare(strict_types=1);
+
 namespace Vendor\Project;
 
 use Vendor\Project\MyInterface;
 
 class MyObject implements MyInterface
 {
-    public function myMethod($myArgument)
+    public function myMethod(mixed $myArgument)
     {
     }
 }

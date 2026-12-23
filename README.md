@@ -11,7 +11,7 @@ Memio is a library, it allows you to describe PHP code by building "Model" class
 Install using [Composer](https://getcomposer.org/download):
 
 ```console
-$ composer require memio/memio:^3.0
+$ composer require memio/memio:^4.0@alpha
 ```
 
 ## Full example
@@ -25,7 +25,7 @@ require __DIR__.'/vendor/autoload.php';
 
 use Memio\Memio\Config\Build;
 use Memio\Model\File;
-use Memio\Model\Object;
+use Memio\Model\Objekt;
 use Memio\Model\Property;
 use Memio\Model\Method;
 use Memio\Model\Argument;
@@ -33,7 +33,7 @@ use Memio\Model\Argument;
 // Describe the code you want to generate using "Models"
 $file = (new File('src/Vendor/Project/MyService.php'))
     ->setStructure(
-        (new Object('Vendor\Project\MyService'))
+        (new Objekt('Vendor\Project\MyService'))
             ->addProperty(new Property('createdAt'))
             ->addProperty(new Property('filename'))
             ->addMethod(
@@ -57,6 +57,8 @@ With this simple example, we get the following output:
 
 ```php
 <?php
+
+declare(strict_types=1);
 
 namespace Vendor\Project;
 

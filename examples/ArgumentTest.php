@@ -19,7 +19,7 @@ class ArgumentTest extends PrettyPrinterTestCase
 {
     public function testNonTypeHinted(): void
     {
-        $argument = new Argument('mixed', 'filename');
+        $argument = new Argument('resource', 'filename');
 
         $generatedCode = $this->prettyPrinter->generateCode($argument);
 
@@ -84,5 +84,45 @@ class ArgumentTest extends PrettyPrinterTestCase
         $generatedCode = $this->prettyPrinter->generateCode($argument);
 
         $this->assertSame('string $status = self::DEFAULT_STATUS', $generatedCode);
+    }
+
+    public function testMixed(): void
+    {
+        $argument = new Argument('mixed', 'value');
+
+        $generatedCode = $this->prettyPrinter->generateCode($argument);
+
+        $this->assertSame('mixed $value', $generatedCode);
+    }
+
+    public function testUnionType(): void
+    {
+        $argument = new Argument('string|Vendor\Project\Uuid', 'id');
+
+        $generatedCode = $this->prettyPrinter->generateCode($argument);
+
+        $this->assertSame('string|Uuid $id', $generatedCode);
+    }
+
+    public function testVariadic(): void
+    {
+        $argument = (new Argument('string', 'names'))
+            ->makeVariadic()
+        ;
+
+        $generatedCode = $this->prettyPrinter->generateCode($argument);
+
+        $this->assertSame('string ...$names', $generatedCode);
+    }
+
+    public function testDefaultValueZero(): void
+    {
+        $argument = (new Argument('int', 'offset'))
+            ->setDefaultValue('0')
+        ;
+
+        $generatedCode = $this->prettyPrinter->generateCode($argument);
+
+        $this->assertSame('int $offset = 0', $generatedCode);
     }
 }

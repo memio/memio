@@ -13,12 +13,14 @@ but they can be easily over loaded with custom ones.
 ## Overriding templates
 
 In this example, we'll over load the `file` template to remove the empty line
-between PHP opening tag and the namespace statement.
+between the strict types declaration and the namespace statement.
 
 Before:
 
 ```php
 <?php
+
+declare(strict_types=1);
 
 namespace Vendor\Project;
 ```
@@ -27,6 +29,8 @@ After:
 
 ```php
 <?php
+
+declare(strict_types=1);
 namespace Vendor\Project;
 ```
 
@@ -35,14 +39,20 @@ To do so we'll need to copy the `file.twig` template in our project:
 ```
 {#- File: my_templates/file.twig -#}
 <?php
+{% if file.isStrict %}
+
+declare(strict_types=1);
+{% endif %}
 {% if file.licensePhpdoc is not empty %}
 
 {% include 'phpdoc/license_phpdoc.twig' with { 'license_phpdoc': file.licensePhpdoc } only %}
 {% endif %}
-namespace {{ file.namespace }};
+{% if file.structure.namespace is not empty %}
+namespace {{ file.structure.namespace }};
 
+{% endif %}
 {% include 'collection/fully_qualified_name_collection.twig' with {
-    'fully_qualified_name_collection': file.allFullyQualifiedNames
+    'fully_qualified_name_collection': file.fullyQualifiedNames
 } only %}
 {% if needs_line_after(file, 'fully_qualified_names') %}
 
@@ -50,11 +60,11 @@ namespace {{ file.namespace }};
 {% if file.structure is contract %}
 {% include 'contract.twig' with { 'contract': file.structure } only %}
 {% else %}
-{% include 'object.twig' with { 'object': file.structure } only %}
+{% include 'objekt.twig' with { 'objekt': file.structure } only %}
 {% endif %}
 ```
 
-We've removed the line between `{% endif %}` and `namespace {{ file.namespace }};`.
+We've removed the empty line above `namespace {{ file.structure.namespace }};`.
 
 In order for our custom template to be used, we'll need to add its directory path to `PrettyPrinter`:
 
@@ -72,10 +82,10 @@ Let's check the result:
 // ...
 
 use Memio\Model\File;
-use Memio\Model\Object;
+use Memio\Model\Objekt;
 
 $file = (new File('src/Vendor/Project/MyClass.php'))
-    ->setStructure(new Object('Vendor\Project\MyClass'))
+    ->setStructure(new Objekt('Vendor\Project\MyClass'))
 ;
 
 echo $prettyPrinter->generateCode($file);
@@ -85,6 +95,8 @@ This will output:
 
 ```php
 <?php
+
+declare(strict_types=1);
 namespace Vendor\Project;
 
 class MyClass

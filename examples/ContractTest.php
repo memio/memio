@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Memio\Memio\Examples;
 
 use Memio\Model\Argument;
+use Memio\Model\Attribute;
 use Memio\Model\Constant;
 use Memio\Model\Contract;
 use Memio\Model\Method;
@@ -71,6 +72,20 @@ class ContractTest extends PrettyPrinterTestCase
                 ->addArgument(new Argument('mixed', 'thirdArgument')),
             )
             ->addMethod(new Method('secondMethod'))
+        ;
+
+        $generatedCode = $this->prettyPrinter->generateCode($contract);
+
+        $this->assertExpectedCode($generatedCode);
+    }
+
+    public function testWithMethodAttribute(): void
+    {
+        $contract = (new Contract('Vendor\Project\MyContract'))
+            ->addMethod(
+                (new Method('list'))
+                ->addAttribute(new Attribute('Deprecated')),
+            )
         ;
 
         $generatedCode = $this->prettyPrinter->generateCode($contract);

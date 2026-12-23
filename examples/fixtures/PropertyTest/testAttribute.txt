@@ -1,0 +1,2 @@
+    #[Column(name: 'full_name', length: 255)]
+    private string $name;

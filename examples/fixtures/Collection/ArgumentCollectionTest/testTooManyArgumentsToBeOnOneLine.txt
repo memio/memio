@@ -1,13 +1,13 @@
 
-        $argument1,
-        $argument2,
-        $argument3,
-        $argument4,
-        $argument5,
-        $argument6,
-        $argument7,
-        $argument8,
-        $argument9,
-        $argument10,
-        $argument11
+        mixed $argument1,
+        mixed $argument2,
+        mixed $argument3,
+        mixed $argument4,
+        mixed $argument5,
+        mixed $argument6,
+        mixed $argument7,
+        mixed $argument8,
+        mixed $argument9,
+        mixed $argument10,
+        mixed $argument11
     

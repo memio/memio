@@ -1,8 +1,17 @@
 # CHANGELOG
 
-## 4.0.0-alpha2: PHP 8.0 requirement
+## 4.0.0-alpha2: PHP 8.0 requirement, constructor promotion constraint
 
 Dropped support for PHP <8.0
+
+* wired OnlyConstructorCanHavePromotedArguments constraint (via memio/linter)
+* added `declare(strict_types=1)` to generated files, unless `File::removeStrict()` is called
+* added property types, `final` methods, variadic arguments, attributes, union types
+  and constructor property promotion (via memio/model and memio/twig-template-engine)
+* `mixed` arguments are now printed with their type hint
+* fixed HTML escaping of the generated code (e.g. `&#039;` instead of `'`)
+* fixed default values set to `0`, which weren't printed
+* fixed ObjectArgumentCanOnlyDefaultToNull constraint, which was checked against classes instead of arguments
 
 ## 4.0.0-alpha1: PHP 7.4 requirement, nullable and return typehints
 

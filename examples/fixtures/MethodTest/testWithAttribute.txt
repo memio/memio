@@ -1,0 +1,4 @@
+    #[Route('/users', name: "users")]
+    public function list()
+    {
+    }
