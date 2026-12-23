@@ -24,6 +24,7 @@ class Build
     public static function linter()
     {
         $argumentValidator = new \Memio\Validator\ModelValidator\ArgumentValidator();
+        $argumentValidator->add(new \Memio\Linter\ObjectArgumentCanOnlyDefaultToNull());
 
         $collectionValidator = new \Memio\Validator\ModelValidator\CollectionValidator();
         $collectionValidator->add(new \Memio\Linter\CollectionCannotHaveNameDuplicates());
@@ -33,6 +34,7 @@ class Build
         $methodValidator->add(new \Memio\Linter\MethodCannotBeBothAbstractAndFinal());
         $methodValidator->add(new \Memio\Linter\MethodCannotBeBothAbstractAndPrivate());
         $methodValidator->add(new \Memio\Linter\MethodCannotBeBothAbstractAndStatic());
+        $methodValidator->add(new \Memio\Linter\OnlyConstructorCanHavePromotedArguments());
 
         $contractValidator = new \Memio\Validator\ModelValidator\ContractValidator($collectionValidator, $methodValidator);
         $contractValidator->add(new \Memio\Linter\InterfaceMethodsCanOnlyBePublic());
@@ -42,7 +44,6 @@ class Build
 
         $objectValidator = new \Memio\Validator\ModelValidator\ObjectValidator($collectionValidator, $methodValidator);
         $objectValidator->add(new \Memio\Linter\ConcreteClassMethodsCannotBeAbstract());
-        $objectValidator->add(new \Memio\Linter\ObjectArgumentCanOnlyDefaultToNull());
 
         $fileValidator = new \Memio\Validator\ModelValidator\FileValidator($contractValidator, $objectValidator);
 
@@ -63,7 +64,8 @@ class Build
     public static function prettyPrinter()
     {
         $loader = new \Twig\Loader\FilesystemLoader(\Memio\TwigTemplateEngine\Config\Locate::templates());
-        $twig = new \Twig\Environment($loader);
+        // Twig escapes HTML by default, but the templates generate PHP code
+        $twig = new \Twig\Environment($loader, ['autoescape' => false]);
 
         $line = new \Memio\TwigTemplateEngine\TwigExtension\Line\Line();
         $line->add(new \Memio\TwigTemplateEngine\TwigExtension\Line\ContractLineStrategy());

@@ -38,4 +38,13 @@ class DescriptionTest extends PrettyPrinterTestCase
 
         $this->assertExpectedCode($generatedCode);
     }
+
+    public function testQuotes(): void
+    {
+        $description = new Description('It\'s a "quoted" <description>');
+
+        $generatedCode = $this->prettyPrinter->generateCode($description);
+
+        $this->assertSame('It\'s a "quoted" <description>', $generatedCode);
+    }
 }
