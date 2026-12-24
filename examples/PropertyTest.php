@@ -145,4 +145,22 @@ class PropertyTest extends PrettyPrinterTestCase
 
         $this->assertExpectedCode($generatedCode);
     }
+
+    public function testReadonly(): void
+    {
+        $model = (new Property('id'))->makeReadonly()->setType('int');
+
+        $generatedCode = $this->prettyPrinter->generateCode($model);
+
+        $this->assertSame('    private readonly int $id;', $generatedCode);
+    }
+
+    public function testIntersectionType(): void
+    {
+        $model = (new Property('items'))->setType('Countable&Vendor\Project\Items');
+
+        $generatedCode = $this->prettyPrinter->generateCode($model);
+
+        $this->assertSame('    private Countable&Items $items;', $generatedCode);
+    }
 }

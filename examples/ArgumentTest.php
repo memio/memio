@@ -125,4 +125,40 @@ class ArgumentTest extends PrettyPrinterTestCase
 
         $this->assertSame('int $offset = 0', $generatedCode);
     }
+
+    public function testReadonly(): void
+    {
+        $model = (new Argument('int', 'id'))->makePrivate()->makeReadonly();
+
+        $generatedCode = $this->prettyPrinter->generateCode($model);
+
+        $this->assertSame('private readonly int $id', $generatedCode);
+    }
+
+    public function testIntersectionType(): void
+    {
+        $model = new Argument('Countable&Vendor\Project\Items', 'items');
+
+        $generatedCode = $this->prettyPrinter->generateCode($model);
+
+        $this->assertSame('Countable&Items $items', $generatedCode);
+    }
+
+    public function testDefaultNewObject(): void
+    {
+        $model = (new Argument('Vendor\Project\Clock', 'clock'))->setDefaultValue('new Clock()');
+
+        $generatedCode = $this->prettyPrinter->generateCode($model);
+
+        $this->assertSame('Clock $clock = new Clock()', $generatedCode);
+    }
+
+    public function testDefaultEnumCase(): void
+    {
+        $model = (new Argument('Vendor\Project\Status', 'status'))->setDefaultValue('Status::Draft');
+
+        $generatedCode = $this->prettyPrinter->generateCode($model);
+
+        $this->assertSame('Status $status = Status::Draft', $generatedCode);
+    }
 }

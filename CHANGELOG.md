@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 4.0.0-alpha3: PHP 8.1 requirement, enum and readonly support
+
+Dropped support for PHP <8.1
+
+* added enums, `readonly` properties and arguments, intersection types, `never`,
+  visibility and `final` on constants (via memio/model and memio/twig-template-engine)
+* wired the constraints for those new features (via memio/linter)
+* arguments with an object type can now default to a new object, an enum case or a constant
+* upgraded dev tooling to PHP 8.1 rules
+* removed the Composer security bypass, Twig 3.32.1 can be installed with PHP 8.1
+
 ## 4.0.0-alpha2: PHP 8.0 requirement, constructor promotion constraint
 
 Dropped support for PHP <8.0

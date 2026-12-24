@@ -59,6 +59,8 @@ namespace {{ file.structure.namespace }};
 {% endif %}
 {% if file.structure is contract %}
 {% include 'contract.twig' with { 'contract': file.structure } only %}
+{% elseif file.structure is enum %}
+{% include 'enum.twig' with { 'enum': file.structure } only %}
 {% else %}
 {% include 'objekt.twig' with { 'objekt': file.structure } only %}
 {% endif %}

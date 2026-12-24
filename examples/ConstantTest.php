@@ -61,4 +61,22 @@ class ConstantTest extends PrettyPrinterTestCase
 
         $this->assertSame("    const EXPRESSION_VALUE = 'Nobody expects the '.self::SPANISH_INQUISITION + 1;", $generatedCode);
     }
+
+    public function testVisibility(): void
+    {
+        $model = (new Constant('LIMIT', '10'))->makePrivate();
+
+        $generatedCode = $this->prettyPrinter->generateCode($model);
+
+        $this->assertSame('    private const LIMIT = 10;', $generatedCode);
+    }
+
+    public function testFinal(): void
+    {
+        $model = (new Constant('LIMIT', '10'))->makeFinal()->makePublic();
+
+        $generatedCode = $this->prettyPrinter->generateCode($model);
+
+        $this->assertSame('    final public const LIMIT = 10;', $generatedCode);
+    }
 }

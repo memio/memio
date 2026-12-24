@@ -229,4 +229,16 @@ class MethodTest extends PrettyPrinterTestCase
 
         $this->assertExpectedCode($generatedCode);
     }
+
+    public function testWithNeverReturnType(): void
+    {
+        $method = (new Method('stop'))
+            ->setReturnType('never')
+            ->setBody('        exit;')
+        ;
+
+        $generatedCode = $this->prettyPrinter->generateCode($method);
+
+        $this->assertExpectedCode($generatedCode);
+    }
 }

@@ -1,0 +1,17 @@
+/**
+ * Where an article stands
+ */
+enum Status: string implements HasLabel
+{
+    #[Initial]
+    case Draft = 'draft';
+    case Published = 'published';
+
+    public const DEFAULT = self::Draft;
+
+    public function label() : string
+    {
+        return ucfirst($this->value);
+    }
+}
+
