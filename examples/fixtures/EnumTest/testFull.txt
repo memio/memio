@@ -9,7 +9,7 @@ enum Status: string implements HasLabel
 
     public const DEFAULT = self::Draft;
 
-    public function label() : string
+    public function label(): string
     {
         return ucfirst($this->value);
     }

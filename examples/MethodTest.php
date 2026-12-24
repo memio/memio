@@ -170,7 +170,7 @@ class MethodTest extends PrettyPrinterTestCase
 
         $generatedCode = $this->prettyPrinter->generateCode($method);
 
-        $this->assertSame('    public abstract function method();', $generatedCode);
+        $this->assertSame('    abstract public function method();', $generatedCode);
     }
 
     public function testFinal(): void

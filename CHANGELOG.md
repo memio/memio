@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 4.0.0-alpha4: PSR-12 methods
+
+* removed the space printed before the colon of return types: `getName(): string`
+  (via memio/twig-template-engine)
+* `abstract` is now printed before the visibility: `abstract public function`
+  (via memio/twig-template-engine)
+
 ## 4.0.0-alpha3: PHP 8.1 requirement, enum and readonly support
 
 Dropped support for PHP <8.1
