@@ -22,6 +22,6 @@ return RectorConfig::configure()
         // —— Excluded rules ———————————————————————————————————————————————————
         StringClassNameToClassConstantRector::class,
     ])
-    ->withPhpSets(php81: true)
+    ->withPhpSets(php82: true)
     ->withRules([
     ]);

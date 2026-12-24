@@ -22,11 +22,17 @@ at checking syntax errors and the like:
 * Method cannot be both abstract and private
 * Method cannot be both abstract and static
 * Object Argument can only default to null, a new object, an enum case or a constant
+* Only Arguments can be callable (Constants, Properties and promoted Arguments cannot)
 * Only constructor can have promoted Arguments
 * Readonly Argument must have a type
+* Readonly Object can only extend a readonly Object (and the other way around)
+* Readonly Object Properties cannot be static
+* Readonly Object Properties must have a type
 * Readonly Property cannot be static
 * Readonly Property must have a type
+* Type cannot be redundant (e.g. `bool|true`, `?mixed`)
 * Types `never`, `static` and `void` can only be used as return types
+  (except `static`, which Constants can also have)
 
 Here's how to ue the linter:
 

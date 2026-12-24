@@ -26,6 +26,7 @@ use Memio\Model\Property;
 use Memio\Model\Structure;
 use Memio\Validator\Exception\InvalidModelException;
 use Memio\Validator\Validator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class LinterTest extends TestCase
@@ -92,10 +93,27 @@ class LinterTest extends TestCase
         $this->addToAssertionCount(1);
     }
 
-    /**
-     * @dataProvider invalidStructures
-     */
-    public function testInvalidPhp81Features(Structure $structure): void
+    public function testValidPhp82And83Features(): void
+    {
+        $this->linter->validate($this->file(
+            (new Objekt('Vendor\Project\MyClass'))
+                ->makeFinal()
+                ->makeReadonly()
+                ->extend((new Objekt('Vendor\Project\MyParent'))->makeReadonly())
+                ->addConstant((new Constant('LIMIT', '10'))->setType('int'))
+                ->addProperty((new Property('items'))->setType('(Countable&Iterator)|null'))
+                ->addMethod(
+                    (new Method('__construct'))
+                        ->addArgument((new Argument('null|true', 'isEnabled'))->makePrivate())
+                        ->addArgument(new Argument('callable', 'factory')),
+                ),
+        ));
+
+        $this->addToAssertionCount(1);
+    }
+
+    #[DataProvider('invalidStructures')]
+    public function testInvalidStructures(Structure $structure): void
     {
         $this->expectException(InvalidModelException::class);
 
@@ -117,6 +135,15 @@ class LinterTest extends TestCase
             'readonly argument outside of constructor' => [$object()->addMethod((new Method('render'))->addArgument((new Argument('string', 'template'))->makeReadonly()))],
             'final private constant' => [$object()->addConstant((new Constant('LIMIT', '10'))->makePrivate()->makeFinal())],
             'private interface constant' => [(new Contract('Vendor\Project\MyInterface'))->addConstant((new Constant('LIMIT', '10'))->makePrivate())],
+            'callable constant' => [$object()->addConstant((new Constant('FACTORY', "'time'"))->setType('callable'))],
+            'void constant' => [$object()->addConstant((new Constant('LIMIT', '10'))->setType('void'))],
+            'redundant constant type' => [$object()->addConstant((new Constant('LIMIT', '10'))->setType('int|int'))],
+            'callable property' => [$object()->addProperty((new Property('factory'))->setType('callable'))],
+            'redundant property type' => [$object()->addProperty((new Property('isEnabled'))->setType('bool|true'))],
+            'redundant argument type' => [$object()->addMethod((new Method('enable'))->addArgument(new Argument('?null', 'isEnabled')))],
+            'untyped property in readonly class' => [$object()->makeReadonly()->addProperty(new Property('id'))],
+            'static property in readonly class' => [$object()->makeReadonly()->addProperty((new Property('id'))->setType('int')->makeStatic())],
+            'readonly class with a parent that is not readonly' => [$object()->makeReadonly()->extend(new Objekt('Vendor\Project\MyParent'))],
             'float enum' => [$enum()->setBackingType('float')],
             'enum case without value' => [$enum()->setBackingType('string')->addCase(new EnumCase('Draft'))],
             'enum case with value' => [$enum()->addCase(new EnumCase('Draft', "'draft'"))],

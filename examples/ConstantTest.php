@@ -79,4 +79,22 @@ class ConstantTest extends PrettyPrinterTestCase
 
         $this->assertSame('    final public const LIMIT = 10;', $generatedCode);
     }
+
+    public function testType(): void
+    {
+        $model = (new Constant('LIMIT', '10'))->makePublic()->setType('int');
+
+        $generatedCode = $this->prettyPrinter->generateCode($model);
+
+        $this->assertSame('    public const int LIMIT = 10;', $generatedCode);
+    }
+
+    public function testNullableType(): void
+    {
+        $model = (new Constant('DEFAULT_CLOCK', 'null'))->setType('?Vendor\Project\Clock');
+
+        $generatedCode = $this->prettyPrinter->generateCode($model);
+
+        $this->assertSame('    const ?Clock DEFAULT_CLOCK = null;', $generatedCode);
+    }
 }

@@ -163,4 +163,22 @@ class PropertyTest extends PrettyPrinterTestCase
 
         $this->assertSame('    private Countable&Items $items;', $generatedCode);
     }
+
+    public function testUnionOfIntersectionTypes(): void
+    {
+        $model = (new Property('items'))->setType('(Countable&Vendor\Project\MyInterface)|null')->setDefaultValue('null');
+
+        $generatedCode = $this->prettyPrinter->generateCode($model);
+
+        $this->assertSame('    private (Countable&MyInterface)|null $items = null;', $generatedCode);
+    }
+
+    public function testTrueType(): void
+    {
+        $model = (new Property('isEnabled'))->setType('true');
+
+        $generatedCode = $this->prettyPrinter->generateCode($model);
+
+        $this->assertSame('    private true $isEnabled;', $generatedCode);
+    }
 }

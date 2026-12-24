@@ -241,4 +241,16 @@ class MethodTest extends PrettyPrinterTestCase
 
         $this->assertExpectedCode($generatedCode);
     }
+
+    public function testWithOverrideAttribute(): void
+    {
+        $method = (new Method('getName'))
+            ->addAttribute(new Attribute('Override'))
+            ->setReturnType('(Countable&Vendor\Project\MyInterface)|null')
+        ;
+
+        $generatedCode = $this->prettyPrinter->generateCode($method);
+
+        $this->assertExpectedCode($generatedCode);
+    }
 }

@@ -161,4 +161,22 @@ class ArgumentTest extends PrettyPrinterTestCase
 
         $this->assertSame('Status $status = Status::Draft', $generatedCode);
     }
+
+    public function testUnionOfIntersectionTypes(): void
+    {
+        $model = new Argument('(Countable&Vendor\Project\MyInterface)|null', 'items');
+
+        $generatedCode = $this->prettyPrinter->generateCode($model);
+
+        $this->assertSame('(Countable&MyInterface)|null $items', $generatedCode);
+    }
+
+    public function testNullType(): void
+    {
+        $model = new Argument('null', 'nothing');
+
+        $generatedCode = $this->prettyPrinter->generateCode($model);
+
+        $this->assertSame('null $nothing', $generatedCode);
+    }
 }

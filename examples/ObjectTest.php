@@ -68,6 +68,19 @@ class ObjectTest extends PrettyPrinterTestCase
         $this->assertExpectedCode($generatedCode);
     }
 
+    public function testReadonly(): void
+    {
+        $object = (new Objekt(self::NAME))
+            ->makeFinal()
+            ->makeReadonly()
+            ->addProperty((new Property('id'))->setType('int'))
+        ;
+
+        $generatedCode = $this->prettyPrinter->generateCode($object);
+
+        $this->assertExpectedCode($generatedCode);
+    }
+
     public function testFull(): void
     {
         $object = (new Objekt(self::NAME))

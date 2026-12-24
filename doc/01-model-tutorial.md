@@ -34,7 +34,7 @@ echo $prettyPrinter->generateCode($filename);
 ```
 
 > **Note**: the following types are accepted: string, bool, int, float, callable, resource, array, null, mixed,
-> iterable, object, false, void, never, self, static, parent.
+> iterable, object, false, true, void, never, self, static, parent.
 > If something else is given, Memio will consider it as an object.
 
 This should print the following:
@@ -57,9 +57,10 @@ This will result in:
 DateTime $createdAt
 ```
 
-> **Note**: All types are type hinted, except resource and null.
+> **Note**: All types are type hinted, except resource.
 
-Union types (`string|int`) and intersection types (`Countable&Iterator`) can also be used.
+Union types (`string|int`), intersection types (`Countable&Iterator`)
+and both together (`(Countable&Iterator)|null`, since PHP 8.2) can also be used.
 
 ## 2. Generating a standalone collection (e.g. many arguments)
 
@@ -192,9 +193,9 @@ This will output:
 Memio assumes a few things by default:
 
 * properties are private, not static, not abstract, not readonly
-* constants have no visibility, and are not final
+* constants have no visibility, no type, and are not final
 * methods are public, not static, not abstract, not final
-* classes are not final, not abstract
+* classes are not final, not abstract, not readonly
 
 This can be customized:
 
@@ -202,6 +203,10 @@ This can be customized:
 $superObject = (new Objekt())
     ->makeAbstract() // can be cancelled with removeAbstract()
     ->makeFinal() // can be cancelled with removeFinal()
+;
+
+$readonlyObject = (new Objekt('Vendor\Project\MyClass'))
+    ->makeReadonly() // since PHP 8.2, can be cancelled with removeReadonly()
 ;
 
 $publicStaticProperty = (new Property('myProperty'))
@@ -222,6 +227,7 @@ $promotedArgument = (new Argument('int', 'id'))
 $finalConstant = (new Constant('LIMIT', '10'))
     ->makePublic() // also available: makeProtected(), makePrivate() and removeVisibility()
     ->makeFinal() // can be cancelled with removeFinal()
+    ->setType('int') // since PHP 8.3, can be cancelled with removeType()
 ;
 
 $superMethod = (new Method('myMethod'))

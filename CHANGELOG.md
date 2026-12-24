@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 4.0.0-alpha5: PHP 8.2 requirement, readonly classes and typed constants
+
+Dropped support for PHP <8.2
+
+* added `readonly` classes, typed constants, unions of intersection types, and the `true` and `null` types
+  (via memio/model and memio/twig-template-engine)
+* wired the constraints for those new features (via memio/linter)
+* `callable` properties and redundant types (e.g. `bool|true`) are now rejected (via memio/linter)
+* upgraded dev tooling to PHP 8.2 rules, PHPUnit 11
+
 ## 4.0.0-alpha4: PSR-12 methods
 
 * removed the space printed before the colon of return types: `getName(): string`
