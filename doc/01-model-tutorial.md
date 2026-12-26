@@ -15,7 +15,8 @@ In this tutorial, we'll see how to:
 6. Generate visibility, staticness, virtualness, etc...
 7. Generate Constant and default values
 8. Generate Class and Interface
-9. Generate File
+9. Generate Enum
+10. Generate File
 
 ## 1. Generating a chunk of code (e.g. a single argument)
 
@@ -32,7 +33,8 @@ $filename = new Argument('string', 'filename');
 echo $prettyPrinter->generateCode($filename);
 ```
 
-> **Note**: the following types are accepted: string, bool, int, double, callable, resource, array, null, mixed.
+> **Note**: the following types are accepted: string, bool, int, float, callable, resource, array, null, mixed,
+> iterable, object, false, true, void, never, self, static, parent.
 > If something else is given, Memio will consider it as an object.
 
 This should print the following:
@@ -55,8 +57,10 @@ This will result in:
 DateTime $createdAt
 ```
 
-> **Note**: The following types are type hinted: object, array and callable
-> (only if Memio is ran using PHP >= 5.4).
+> **Note**: All types are type hinted, except resource.
+
+Union types (`string|int`), intersection types (`Countable&Iterator`)
+and both together (`(Countable&Iterator)|null`, since PHP 8.2) can also be used.
 
 ## 2. Generating a standalone collection (e.g. many arguments)
 
@@ -80,11 +84,12 @@ echo $prettyPrinter->generateCode($handleArguments);
 With this we'll be able to see in our console:
 
 ```php
-Request $request, $type = self::MASTER_REQUEST, $catch = true
+Request $request, int $type = self::MASTER_REQUEST, bool $catch = true
 ```
 
 > **Note**: The following Models can be in a collection:
-> `Argument`, `Constant`, `Contract` (class/interface parents), `FullyQualifiedName` (use statements), `Method` and `Property`.
+> `Argument`, `Constant`, `Contract` (class/interface parents), `EnumCase`,
+> `FullyQualifiedName` (use statements), `Method` and `Property`.
 
 ## 3. Generating a collection in a Model (e.g. method's arguments)
 
@@ -113,7 +118,7 @@ Here's the result:
     public function handle(
         Request $request,
         int $type = self::MASTER_REQUEST,
-        bool $catch = true
+        bool $catch = true,
     ) {
     }
 ```
@@ -145,8 +150,10 @@ echo $prettyPrinter->generateCode($method);
 This would output:
 
 ```
-    public function __construct(ArrayObject $argument1, string $argument2)
-    {
+    public function __construct(
+        ArrayObject $argument1,
+        string $argument2,
+    ) {
     }
 ```
 
@@ -156,6 +163,7 @@ The [PSR-2 Coding Standard](http://www.php-fig.org/psr/psr-2/) advises us to avo
 lines longer than 120 characters.
 Memio takes care of this when generating a method's arguments by checking the length:
 if it's going to be longer than 80 characters it'll put each arguments on their own line.
+Constructors always have each argument on its own line, whatever their length.
 
 Here's a code sample:
 
@@ -172,13 +180,13 @@ This will output:
 
 ```php
     public function it_is_a_very_long_method(
-        $argument1,
-        $argument2,
-        $argument3,
-        $argument4,
-        $argument5,
-        $argument6,
-        $argument7
+        mixed $argument1,
+        mixed $argument2,
+        mixed $argument3,
+        mixed $argument4,
+        mixed $argument5,
+        mixed $argument6,
+        mixed $argument7,
     ) {
     }
 ```
@@ -187,21 +195,42 @@ This will output:
 
 Memio assumes a few things by default:
 
-* properties are private, not static, not abstract
+* properties are private, not static, not abstract, not readonly
+* constants have no visibility, no type, and are not final
 * methods are public, not static, not abstract, not final
-* classes are not final, not abstract
+* classes are not final, not abstract, not readonly
 
 This can be customized:
 
 ```php
-$superObject = (new Object())
+$superObject = (new Objekt())
     ->makeAbstract() // can be cancelled with removeAbstract()
     ->makeFinal() // can be cancelled with removeFinal()
+;
+
+$readonlyObject = (new Objekt('Vendor\Project\MyClass'))
+    ->makeReadonly() // since PHP 8.2, can be cancelled with removeReadonly()
 ;
 
 $publicStaticProperty = (new Property('myProperty'))
     ->makePublic() // also available: makeProtected() and makePrivate()
     ->makeStatic() // can be cancelled with removeStatic()
+;
+
+$readonlyProperty = (new Property('id'))
+    ->setType('int') // PHP requires readonly properties to have a type
+    ->makeReadonly() // can be cancelled with removeReadonly()
+;
+
+$promotedArgument = (new Argument('int', 'id'))
+    ->makePrivate() // also available: makeProtected(), makePublic() and removeVisibility()
+    ->makeReadonly() // can be cancelled with removeReadonly()
+;
+
+$finalConstant = (new Constant('LIMIT', '10'))
+    ->makePublic() // also available: makeProtected(), makePrivate() and removeVisibility()
+    ->makeFinal() // can be cancelled with removeFinal()
+    ->setType('int') // since PHP 8.3, can be cancelled with removeType()
 ;
 
 $superMethod = (new Method('myMethod'))
@@ -240,7 +269,7 @@ This will output:
 ## 8. Generating Class and Interface
 
 In PHP, `class` and `interface` are two reserved keywords. In order to be able to
-have Models describing those, Memio provides respectively `Object` and `Contract`.
+have Models describing those, Memio provides respectively `Objekt` and `Contract`.
 
 Here's an example of interface generation:
 
@@ -266,21 +295,53 @@ interface MyInterface extends MyParentInterface
 {
     const MY_CONSTANT = 42;
 
-    public function myMethod($myArgument);
+    public function myMethod(mixed $myArgument);
 }
 ```
 
 Objects can extend only one parent, but can implement many interfaces. Contracts
 can extend many interfaces.
 
-## 9. Generating File
+## 9. Generating Enum
+
+An `Enum` can have cases, constants and methods, and it can implement interfaces:
+
+```php
+use Memio\Model\Enum;
+use Memio\Model\EnumCase;
+
+$status = (new Enum('Vendor\Project\Status'))
+    ->setBackingType('string') // can be cancelled with removeBackingType()
+    ->addCase(new EnumCase('Draft', "'draft'"))
+    ->addCase(new EnumCase('Published', "'published'"))
+    ->addConstant((new Constant('DEFAULT', 'self::Draft'))->makePublic())
+;
+
+echo $prettyPrinter->generateCode($status);
+```
+
+This will output:
+
+```php
+enum Status: string
+{
+    case Draft = 'draft';
+    case Published = 'published';
+
+    public const DEFAULT = self::Draft;
+}
+```
+
+Without a backing type, cases don't have a value: `new EnumCase('Draft')`.
+
+## 10. Generating File
 
 Finally, we can generate a whole `File`:
 
 ```php
 $myFile = (new File('src/Vendor/Project/MyObject'))
     ->addFullyQualifiedName($myContract->getFullyQualifiedName())
-    ->setStructure((new Object('Vendor\Project\MyObject'))
+    ->setStructure((new Objekt('Vendor\Project\MyObject'))
         ->implement($myContract)
         ->addMethod($myMethod)
     )
@@ -294,13 +355,15 @@ This will output:
 ```php
 <?php
 
+declare(strict_types=1);
+
 namespace Vendor\Project;
 
 use Vendor\Project\MyInterface;
 
 class MyObject implements MyInterface
 {
-    public function myMethod($myArgument)
+    public function myMethod(mixed $myArgument)
     {
     }
 }

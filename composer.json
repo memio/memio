@@ -23,18 +23,18 @@
         "psr-4": { "Memio\\Memio\\Examples\\": "examples" }
     },
     "require": {
-        "memio/linter": "^3.0",
-        "memio/model": "^3.0.1",
-        "memio/pretty-printer": "^3.0",
-        "memio/twig-template-engine": "^3.0",
-        "memio/validator": "^3.0.1",
-        "php": "^7.2 || ^8.0"
+        "memio/linter": "^4.0.0-alpha4",
+        "memio/model": "^4.0.0-alpha5",
+        "memio/pretty-printer": "^4.0.0-alpha4",
+        "memio/twig-template-engine": "^4.0.0-alpha7",
+        "memio/validator": "^4.0.0-alpha4",
+        "php": "^8.2"
     },
     "require-dev": {
-        "friendsofphp/php-cs-fixer": "^3.0",
-        "phpstan/phpstan": "1.12.32",
-        "phpunit/phpunit": "^8.5",
-        "rector/rector": "^1.2.10",
+        "friendsofphp/php-cs-fixer": "^3.88",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5",
+        "rector/rector": "^2.3",
         "rector/swiss-knife": "^2.3"
     }
 }

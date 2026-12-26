@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -19,7 +21,7 @@ use Memio\Model\Phpdoc\StructurePhpdoc;
 
 class StructurePhpdocTest extends PrettyPrinterTestCase
 {
-    public function testEmpty()
+    public function testEmpty(): void
     {
         $structurePhpdoc = new StructurePhpdoc();
 
@@ -28,7 +30,7 @@ class StructurePhpdocTest extends PrettyPrinterTestCase
         $this->assertSame('', $generatedCode);
     }
 
-    public function testOneTag()
+    public function testOneTag(): void
     {
         $structurePhpdoc = (new StructurePhpdoc())
             ->setApiTag(new ApiTag())
@@ -39,12 +41,13 @@ class StructurePhpdocTest extends PrettyPrinterTestCase
         $this->assertExpectedCode($generatedCode);
     }
 
-    public function testFull()
+    public function testFull(): void
     {
         $structurePhpdoc = (new StructurePhpdoc())
-            ->setDescription((new Description('Short description'))
+            ->setDescription(
+                (new Description('Short description'))
                 ->addEmptyLine()
-                ->addLine('Longer description')
+                ->addLine('Longer description'),
             )
             ->setDeprecationTag(new DeprecationTag('v2.1', 'Use Object instead'))
             ->setApiTag(new ApiTag('v2.0'))

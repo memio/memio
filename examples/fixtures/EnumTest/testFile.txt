@@ -1,0 +1,12 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Vendor\Project;
+
+enum Priority: int
+{
+    case Low = 0;
+    case High = 1;
+}
+

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -16,7 +18,7 @@ use Memio\Model\Phpdoc\ParameterTag;
 
 class ParameterTagTest extends PrettyPrinterTestCase
 {
-    public function testSimple()
+    public function testSimple(): void
     {
         $parameterTag = new ParameterTag('Memio\Memio\MyClass', 'myClass');
 
@@ -25,7 +27,7 @@ class ParameterTagTest extends PrettyPrinterTestCase
         $this->assertSame('@param MyClass $myClass', $generatedCode);
     }
 
-    public function testWithDescription()
+    public function testWithDescription(): void
     {
         $parameterTag = new ParameterTag('Memio\Memio\MyClass', 'myClass', 'description');
 

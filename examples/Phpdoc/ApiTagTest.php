@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -16,7 +18,7 @@ use Memio\Model\Phpdoc\ApiTag;
 
 class ApiTagTest extends PrettyPrinterTestCase
 {
-    public function testTagOnly()
+    public function testTagOnly(): void
     {
         $apiTag = new ApiTag();
 
@@ -25,7 +27,7 @@ class ApiTagTest extends PrettyPrinterTestCase
         $this->assertSame('@api', $generatedCode);
     }
 
-    public function testTagWithVersion()
+    public function testTagWithVersion(): void
     {
         $apiTag = new ApiTag('v2.1');
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -20,7 +22,7 @@ use Memio\Model\Phpdoc\ParameterTag;
 
 class MethodPhpdocTest extends PrettyPrinterTestCase
 {
-    public function testEmpty()
+    public function testEmpty(): void
     {
         $methodPhpdoc = new MethodPhpdoc();
 
@@ -29,7 +31,7 @@ class MethodPhpdocTest extends PrettyPrinterTestCase
         $this->assertSame('', $generatedCode);
     }
 
-    public function testOneTag()
+    public function testOneTag(): void
     {
         $methodPhpdoc = (new MethodPhpdoc())
             ->setApiTag(new ApiTag())
@@ -40,12 +42,13 @@ class MethodPhpdocTest extends PrettyPrinterTestCase
         $this->assertExpectedCode($generatedCode);
     }
 
-    public function testFull()
+    public function testFull(): void
     {
         $methodPhpdoc = (new MethodPhpdoc())
-            ->setDescription((new Description('Short description'))
+            ->setDescription(
+                (new Description('Short description'))
                 ->addEmptyLine()
-                ->addLine('Longer description')
+                ->addLine('Longer description'),
             )
 
             ->addParameterTag(new ParameterTag('Memio\Memio\MyClass', 'myClass'))

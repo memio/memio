@@ -4,7 +4,7 @@
 # PHP Dev Container
 # Utility Tools: PHP, bash, Composer
 ###
-FROM php:8.0-cli AS php_dev_container
+FROM php:8.2-cli AS php_dev_container
 
 # Composer environment variables:
 # * default user is superuser (root), so allow them
