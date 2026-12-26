@@ -6,5 +6,5 @@
         mixed $argument5,
         mixed $argument6,
         mixed $argument7,
-        mixed $argument8
+        mixed $argument8,
     

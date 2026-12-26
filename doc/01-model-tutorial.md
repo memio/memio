@@ -118,7 +118,7 @@ Here's the result:
     public function handle(
         Request $request,
         int $type = self::MASTER_REQUEST,
-        bool $catch = true
+        bool $catch = true,
     ) {
     }
 ```
@@ -150,8 +150,10 @@ echo $prettyPrinter->generateCode($method);
 This would output:
 
 ```
-    public function __construct(ArrayObject $argument1, string $argument2)
-    {
+    public function __construct(
+        ArrayObject $argument1,
+        string $argument2,
+    ) {
     }
 ```
 
@@ -161,6 +163,7 @@ The [PSR-2 Coding Standard](http://www.php-fig.org/psr/psr-2/) advises us to avo
 lines longer than 120 characters.
 Memio takes care of this when generating a method's arguments by checking the length:
 if it's going to be longer than 80 characters it'll put each arguments on their own line.
+Constructors always have each argument on its own line, whatever their length.
 
 Here's a code sample:
 
@@ -183,7 +186,7 @@ This will output:
         mixed $argument4,
         mixed $argument5,
         mixed $argument6,
-        mixed $argument7
+        mixed $argument7,
     ) {
     }
 ```

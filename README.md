@@ -68,7 +68,7 @@ class MyService
 {
     public function __construct(
         private readonly DateTimeImmutable $createdAt,
-        private readonly string $filename
+        private readonly string $filename,
     ) {
     }
 }

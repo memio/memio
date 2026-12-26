@@ -218,6 +218,29 @@ class MethodTest extends PrettyPrinterTestCase
         $this->assertExpectedCode($generatedCode);
     }
 
+    public function testConstructorWithOneArgument(): void
+    {
+        $method = (new Method('__construct'))
+            ->addArgument((new Argument('Vendor\Project\Mailer', 'mailer'))->makePrivate())
+        ;
+
+        $generatedCode = $this->prettyPrinter->generateCode($method);
+
+        $this->assertExpectedCode($generatedCode);
+    }
+
+    public function testWithMultilineVariadicArgument(): void
+    {
+        $method = (new Method('__construct'))
+            ->addArgument(new Argument('string', 'name'))
+            ->addArgument((new Argument('string', 'tags'))->makeVariadic())
+        ;
+
+        $generatedCode = $this->prettyPrinter->generateCode($method);
+
+        $this->assertExpectedCode($generatedCode);
+    }
+
     public function testWithPromotedArguments(): void
     {
         $method = (new Method('__construct'))

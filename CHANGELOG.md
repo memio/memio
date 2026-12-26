@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 4.0.0-alpha6: Trailing commas, multiline constructors
+
+* added a comma after the last argument, when arguments are on many lines
+  (via memio/twig-template-engine)
+* constructors with arguments now always have each one on its own line
+  (via memio/twig-template-engine)
+
 ## 4.0.0-alpha5: PHP 8.2 requirement, readonly classes and typed constants
 
 Dropped support for PHP <8.2

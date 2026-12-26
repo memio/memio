@@ -26,7 +26,7 @@
         "memio/linter": "^4.0.0-alpha4",
         "memio/model": "^4.0.0-alpha5",
         "memio/pretty-printer": "^4.0.0-alpha4",
-        "memio/twig-template-engine": "^4.0.0-alpha5",
+        "memio/twig-template-engine": "^4.0.0-alpha7",
         "memio/validator": "^4.0.0-alpha4",
         "php": "^8.2"
     },
