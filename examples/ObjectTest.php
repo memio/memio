@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -26,7 +28,7 @@ class ObjectTest extends PrettyPrinterTestCase
 {
     public const NAME = 'MyClass';
 
-    public function testEmpty()
+    public function testEmpty(): void
     {
         $object = new Objekt(self::NAME);
 
@@ -35,16 +37,18 @@ class ObjectTest extends PrettyPrinterTestCase
         $this->assertExpectedCode($generatedCode);
     }
 
-    public function testWithPhpdoc()
+    public function testWithPhpdoc(): void
     {
         $object = (new Objekt(self::NAME))
-            ->setPhpdoc((new StructurePhpdoc())
-                ->setDescription((new Description('Short description'))
+            ->setPhpdoc(
+                (new StructurePhpdoc())
+                ->setDescription(
+                    (new Description('Short description'))
                     ->addEmptyLine()
-                    ->addLine('Longer description')
+                    ->addLine('Longer description'),
                 )
                 ->setDeprecationTag(new DeprecationTag('v2.1', 'Use Object instead'))
-                ->setApiTag(new ApiTag('v2.0'))
+                ->setApiTag(new ApiTag('v2.0')),
             )
         ;
 
@@ -53,7 +57,7 @@ class ObjectTest extends PrettyPrinterTestCase
         $this->assertExpectedCode($generatedCode);
     }
 
-    public function testFinal()
+    public function testFinal(): void
     {
         $object = (new Objekt(self::NAME))
             ->makeFinal()
@@ -64,7 +68,20 @@ class ObjectTest extends PrettyPrinterTestCase
         $this->assertExpectedCode($generatedCode);
     }
 
-    public function testFull()
+    public function testReadonly(): void
+    {
+        $object = (new Objekt(self::NAME))
+            ->makeFinal()
+            ->makeReadonly()
+            ->addProperty((new Property('id'))->setType('int'))
+        ;
+
+        $generatedCode = $this->prettyPrinter->generateCode($object);
+
+        $this->assertExpectedCode($generatedCode);
+    }
+
+    public function testFull(): void
     {
         $object = (new Objekt(self::NAME))
             ->extend(new Objekt('MyParent'))
@@ -78,10 +95,11 @@ class ObjectTest extends PrettyPrinterTestCase
             ->addProperty(new Property('firstProperty'))
             ->addProperty(new Property('secondProperty'))
 
-            ->addMethod((new Method('firstMethod'))
+            ->addMethod(
+                (new Method('firstMethod'))
                 ->addArgument(new Argument('DateTime', 'firstArgument'))
                 ->addArgument(new Argument('array', 'secondArgument'))
-                ->addArgument(new Argument('string', 'thirdArgument'))
+                ->addArgument(new Argument('string', 'thirdArgument')),
             )
             ->addMethod(new Method('secondMethod'))
         ;

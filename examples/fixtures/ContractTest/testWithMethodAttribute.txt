@@ -1,0 +1,6 @@
+interface MyContract
+{
+    #[Deprecated]
+    public function list();
+}
+

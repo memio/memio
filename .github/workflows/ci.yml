@@ -12,8 +12,9 @@ jobs:
     runs-on: ubuntu-latest
 
     strategy:
+      fail-fast: false
       matrix:
-        php: ['8.0']
+        php: ['8.2', '8.3', '8.4', '8.5', '8.6']
 
     steps:
       - name: Checkout
@@ -41,6 +42,8 @@ jobs:
         run: composer install --prefer-dist --no-progress --optimize-autoloader
 
       - name: Check coding standards
+        # PHP CS Fixer refuses to run on PHP versions it doesn't support yet
+        if: matrix.php == '8.2'
         run: vendor/bin/php-cs-fixer fix --dry-run --verbose
 
       - name: Run PHPStan

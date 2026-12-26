@@ -20,13 +20,13 @@ the author's name and their emails:
 
 ```php
 use Memio\Model\File;
-use Memio\Model\Object;
+use Memio\Model\Objekt;
 use Memio\Model\Phpdoc\LicensePhpdoc;
 
 $file = (new File('src/Vendor/Project/MyClass'))
     ->setLicensePhpdoc(new LicensePhpdoc('MyProject', 'Me', 'me@example.com'))
 
-    ->setStructure(new Object('Vendor\Project\MyClass'))
+    ->setStructure(new Objekt('Vendor\Project\MyClass'))
 ;
 
 echo $prettyPrinter->generateCode($file);
@@ -36,6 +36,8 @@ This will output:
 
 ```php
 <?php
+
+declare(strict_types=1);
 
 /*
  * This file is part of the My Project project.
@@ -55,7 +57,7 @@ class MyClass
 
 ## 2. Generating PHPdoc for a Structure
 
-A `Structure` (an `Object` or a `Contract`) can have the following:
+A `Structure` (an `Objekt` or a `Contract`) can have the following:
 
 * a description
 * a deprecation tag

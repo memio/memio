@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -11,13 +13,14 @@
 
 namespace Memio\Memio\Examples;
 
+use Memio\Model\Attribute;
 use Memio\Model\Phpdoc\PropertyPhpdoc;
 use Memio\Model\Phpdoc\VariableTag;
 use Memio\Model\Property;
 
 class PropertyTest extends PrettyPrinterTestCase
 {
-    public function testSimpleOne()
+    public function testSimpleOne(): void
     {
         $property = new Property('dateTime');
 
@@ -26,11 +29,12 @@ class PropertyTest extends PrettyPrinterTestCase
         $this->assertSame('    private $dateTime;', $generatedCode);
     }
 
-    public function testWithPhpdoc()
+    public function testWithPhpdoc(): void
     {
         $property = (new Property('myClass'))
-            ->setPhpdoc((new PropertyPhpdoc())
-                ->setVariableTag(new VariableTag('Memio\Memio\MyClass'))
+            ->setPhpdoc(
+                (new PropertyPhpdoc())
+                ->setVariableTag(new VariableTag('Memio\Memio\MyClass')),
             )
         ;
 
@@ -39,7 +43,7 @@ class PropertyTest extends PrettyPrinterTestCase
         $this->assertExpectedCode($generatedCode);
     }
 
-    public function testPublicVisibility()
+    public function testPublicVisibility(): void
     {
         $property = (new Property('dto'))
             ->makePublic()
@@ -50,7 +54,7 @@ class PropertyTest extends PrettyPrinterTestCase
         $this->assertSame('    public $dto;', $generatedCode);
     }
 
-    public function testProtectedVisibility()
+    public function testProtectedVisibility(): void
     {
         $property = (new Property('inheritanceIsBad'))
             ->makeProtected()
@@ -61,7 +65,7 @@ class PropertyTest extends PrettyPrinterTestCase
         $this->assertSame('    protected $inheritanceIsBad;', $generatedCode);
     }
 
-    public function testStatic()
+    public function testStatic(): void
     {
         $property = (new Property('property'))
             ->makeStatic()
@@ -72,7 +76,7 @@ class PropertyTest extends PrettyPrinterTestCase
         $this->assertSame('    private static $property;', $generatedCode);
     }
 
-    public function testDefaultValue()
+    public function testDefaultValue(): void
     {
         $property = (new Property('property'))
             ->setDefaultValue("'default'")
@@ -81,5 +85,100 @@ class PropertyTest extends PrettyPrinterTestCase
         $generatedCode = $this->prettyPrinter->generateCode($property);
 
         $this->assertSame('    private $property = \'default\';', $generatedCode);
+    }
+
+    public function testType(): void
+    {
+        $property = (new Property('createdAt'))
+            ->setType('DateTimeInterface')
+        ;
+
+        $generatedCode = $this->prettyPrinter->generateCode($property);
+
+        $this->assertSame('    private DateTimeInterface $createdAt;', $generatedCode);
+    }
+
+    public function testNullableType(): void
+    {
+        $property = (new Property('createdAt'))
+            ->setType('?Vendor\Project\MyClass')
+        ;
+
+        $generatedCode = $this->prettyPrinter->generateCode($property);
+
+        $this->assertSame('    private ?MyClass $createdAt;', $generatedCode);
+    }
+
+    public function testUnionType(): void
+    {
+        $property = (new Property('identifier'))
+            ->setType('int|string|null')
+            ->setDefaultValue('null')
+        ;
+
+        $generatedCode = $this->prettyPrinter->generateCode($property);
+
+        $this->assertSame('    private int|string|null $identifier = null;', $generatedCode);
+    }
+
+    public function testStaticType(): void
+    {
+        $property = (new Property('count'))
+            ->makeStatic()
+            ->setType('int')
+            ->setDefaultValue('0')
+        ;
+
+        $generatedCode = $this->prettyPrinter->generateCode($property);
+
+        $this->assertSame('    private static int $count = 0;', $generatedCode);
+    }
+
+    public function testAttribute(): void
+    {
+        $property = (new Property('name'))
+            ->addAttribute((new Attribute('Column'))->setArguments("name: 'full_name', length: 255"))
+            ->setType('string')
+        ;
+
+        $generatedCode = $this->prettyPrinter->generateCode($property);
+
+        $this->assertExpectedCode($generatedCode);
+    }
+
+    public function testReadonly(): void
+    {
+        $model = (new Property('id'))->makeReadonly()->setType('int');
+
+        $generatedCode = $this->prettyPrinter->generateCode($model);
+
+        $this->assertSame('    private readonly int $id;', $generatedCode);
+    }
+
+    public function testIntersectionType(): void
+    {
+        $model = (new Property('items'))->setType('Countable&Vendor\Project\Items');
+
+        $generatedCode = $this->prettyPrinter->generateCode($model);
+
+        $this->assertSame('    private Countable&Items $items;', $generatedCode);
+    }
+
+    public function testUnionOfIntersectionTypes(): void
+    {
+        $model = (new Property('items'))->setType('(Countable&Vendor\Project\MyInterface)|null')->setDefaultValue('null');
+
+        $generatedCode = $this->prettyPrinter->generateCode($model);
+
+        $this->assertSame('    private (Countable&MyInterface)|null $items = null;', $generatedCode);
+    }
+
+    public function testTrueType(): void
+    {
+        $model = (new Property('isEnabled'))->setType('true');
+
+        $generatedCode = $this->prettyPrinter->generateCode($model);
+
+        $this->assertSame('    private true $isEnabled;', $generatedCode);
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -16,7 +18,7 @@ use Memio\Model\Phpdoc\Description;
 
 class DescriptionTest extends PrettyPrinterTestCase
 {
-    public function testShortDescription()
+    public function testShortDescription(): void
     {
         $description = new Description('Short descriptions are put on one line');
 
@@ -25,7 +27,7 @@ class DescriptionTest extends PrettyPrinterTestCase
         $this->assertSame('Short descriptions are put on one line', $generatedCode);
     }
 
-    public function testLongDescription()
+    public function testLongDescription(): void
     {
         $description = (new Description('Long descriptions are put on many lines'))
             ->addEmptyLine()
@@ -35,5 +37,14 @@ class DescriptionTest extends PrettyPrinterTestCase
         $generatedCode = $this->prettyPrinter->generateCode($description);
 
         $this->assertExpectedCode($generatedCode);
+    }
+
+    public function testQuotes(): void
+    {
+        $description = new Description('It\'s a "quoted" <description>');
+
+        $generatedCode = $this->prettyPrinter->generateCode($description);
+
+        $this->assertSame('It\'s a "quoted" <description>', $generatedCode);
     }
 }

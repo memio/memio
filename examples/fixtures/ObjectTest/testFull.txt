@@ -9,7 +9,7 @@ class MyClass extends MyParent implements FirstContract, SecondContract
     public function firstMethod(
         DateTime $firstArgument,
         array $secondArgument,
-        string $thirdArgument
+        string $thirdArgument,
     ) {
     }
 

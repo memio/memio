@@ -11,12 +11,21 @@ Memio is a library, it allows you to describe PHP code by building "Model" class
 Install using [Composer](https://getcomposer.org/download):
 
 ```console
-$ composer require memio/memio:^3.0
+$ composer require memio/memio:^4.2
 ```
+
+On an older PHP version, install an older Memio:
+
+| Memio    | PHP              |
+|----------|------------------|
+| `^4.2`   | `^8.2`           |
+| `~4.1.0` | `^8.1`           |
+| `~4.0.0` | `^8.0`           |
+| `^3.0`   | `^7.2 \|\| ^8.0` |
 
 ## Full example
 
-We're going to generate a class with a constructor and two attributes:
+We're going to generate a class with a constructor and two readonly properties:
 
 ```php
 <?php
@@ -25,21 +34,18 @@ require __DIR__.'/vendor/autoload.php';
 
 use Memio\Memio\Config\Build;
 use Memio\Model\File;
-use Memio\Model\Object;
-use Memio\Model\Property;
+use Memio\Model\Objekt;
 use Memio\Model\Method;
 use Memio\Model\Argument;
 
 // Describe the code you want to generate using "Models"
 $file = (new File('src/Vendor/Project/MyService.php'))
     ->setStructure(
-        (new Object('Vendor\Project\MyService'))
-            ->addProperty(new Property('createdAt'))
-            ->addProperty(new Property('filename'))
+        (new Objekt('Vendor\Project\MyService'))
             ->addMethod(
                 (new Method('__construct'))
-                    ->addArgument(new Argument('DateTime', 'createdAt'))
-                    ->addArgument(new Argument('string', 'filename'))
+                    ->addArgument((new Argument('DateTimeImmutable', 'createdAt'))->makePrivate()->makeReadonly())
+                    ->addArgument((new Argument('string', 'filename'))->makePrivate()->makeReadonly())
             )
     )
 ;
@@ -58,15 +64,16 @@ With this simple example, we get the following output:
 ```php
 <?php
 
+declare(strict_types=1);
+
 namespace Vendor\Project;
 
 class MyService
 {
-    private $createdAt;
-    private $filename;
-
-    public function __construct(DateTime $createdAt, string $filename)
-    {
+    public function __construct(
+        private readonly DateTimeImmutable $createdAt,
+        private readonly string $filename,
+    ) {
     }
 }
 ```

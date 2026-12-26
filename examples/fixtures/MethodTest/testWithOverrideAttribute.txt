@@ -1,0 +1,4 @@
+    #[Override]
+    public function getName(): (Countable&MyInterface)|null
+    {
+    }

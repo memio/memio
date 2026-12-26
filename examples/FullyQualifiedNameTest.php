@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -15,7 +17,7 @@ use Memio\Model\FullyQualifiedName;
 
 class FullyQualifiedNameTest extends PrettyPrinterTestCase
 {
-    public function testSimpleOne()
+    public function testSimpleOne(): void
     {
         $fullyQualifiedName = new FullyQualifiedName('\\DateTime');
 
@@ -24,7 +26,7 @@ class FullyQualifiedNameTest extends PrettyPrinterTestCase
         $this->assertSame('use DateTime;', $generatedCode);
     }
 
-    public function testWithAlias()
+    public function testWithAlias(): void
     {
         $fullyQualifiedName = (new FullyQualifiedName('\\ArrayObject'))
             ->setAlias('StdArray')

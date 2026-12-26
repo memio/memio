@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -16,7 +18,7 @@ use Memio\Model\Contract;
 
 class ContractCollectionTest extends PrettyPrinterTestCase
 {
-    public function testZeroContracts()
+    public function testZeroContracts(): void
     {
         $contracts = [];
 
@@ -25,7 +27,7 @@ class ContractCollectionTest extends PrettyPrinterTestCase
         $this->assertSame('', $generatedCode);
     }
 
-    public function testOneContract()
+    public function testOneContract(): void
     {
         $contracts = [
             new Contract('Memio\\Memio\\MyContract'),
@@ -36,7 +38,7 @@ class ContractCollectionTest extends PrettyPrinterTestCase
         $this->assertSame("MyContract\n", $generatedCode);
     }
 
-    public function testThreeContracts()
+    public function testThreeContracts(): void
     {
         $contracts = [
             new Contract('Memio\\Memio\\MyFirstContract'),

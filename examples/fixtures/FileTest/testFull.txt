@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Vendor\Project;
 
 use DateTime;
@@ -15,7 +17,7 @@ class MyClass
     public function firstMethod(
         DateTime $firstArgument,
         array $secondArgument,
-        $thirdArgument
+        mixed $thirdArgument,
     ) {
     }
 

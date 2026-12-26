@@ -1,0 +1,4 @@
+    public function stop(): never
+    {
+        exit;
+    }

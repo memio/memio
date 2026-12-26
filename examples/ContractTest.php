@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -12,6 +14,7 @@
 namespace Memio\Memio\Examples;
 
 use Memio\Model\Argument;
+use Memio\Model\Attribute;
 use Memio\Model\Constant;
 use Memio\Model\Contract;
 use Memio\Model\Method;
@@ -24,7 +27,7 @@ class ContractTest extends PrettyPrinterTestCase
 {
     public const NAME = 'MyInterface';
 
-    public function testEmpty()
+    public function testEmpty(): void
     {
         $contract = new Contract(self::NAME);
 
@@ -33,16 +36,18 @@ class ContractTest extends PrettyPrinterTestCase
         $this->assertExpectedCode($generatedCode);
     }
 
-    public function testWithPhpdoc()
+    public function testWithPhpdoc(): void
     {
         $object = (new Contract(self::NAME))
-            ->setPhpdoc((new StructurePhpdoc())
-                ->setDescription((new Description('Short description'))
+            ->setPhpdoc(
+                (new StructurePhpdoc())
+                ->setDescription(
+                    (new Description('Short description'))
                     ->addEmptyLine()
-                    ->addLine('Longer description')
+                    ->addLine('Longer description'),
                 )
                 ->setDeprecationTag(new DeprecationTag('v2.1', 'Use Object instead'))
-                ->setApiTag(new ApiTag('v2.0'))
+                ->setApiTag(new ApiTag('v2.0')),
             )
         ;
 
@@ -51,7 +56,7 @@ class ContractTest extends PrettyPrinterTestCase
         $this->assertExpectedCode($generatedCode);
     }
 
-    public function testFull()
+    public function testFull(): void
     {
         $contract = (new Contract(self::NAME))
             ->extend(new Contract('FirstContract'))
@@ -60,12 +65,27 @@ class ContractTest extends PrettyPrinterTestCase
             ->addConstant(new Constant('FIRST_CONSTANT', '0'))
             ->addConstant(new Constant('SECOND_CONSTANT', "'meh'"))
 
-            ->addMethod((new Method('firstMethod'))
+            ->addMethod(
+                (new Method('firstMethod'))
                 ->addArgument(new Argument('DateTime', 'firstArgument'))
                 ->addArgument(new Argument('array', 'secondArgument'))
-                ->addArgument(new Argument('mixed', 'thirdArgument'))
+                ->addArgument(new Argument('mixed', 'thirdArgument')),
             )
             ->addMethod(new Method('secondMethod'))
+        ;
+
+        $generatedCode = $this->prettyPrinter->generateCode($contract);
+
+        $this->assertExpectedCode($generatedCode);
+    }
+
+    public function testWithMethodAttribute(): void
+    {
+        $contract = (new Contract('Vendor\Project\MyContract'))
+            ->addMethod(
+                (new Method('list'))
+                ->addAttribute(new Attribute('Deprecated')),
+            )
         ;
 
         $generatedCode = $this->prettyPrinter->generateCode($contract);

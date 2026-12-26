@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -17,7 +19,7 @@ use Memio\Model\Phpdoc\VariableTag;
 
 class PropertyPhpdocTest extends PrettyPrinterTestCase
 {
-    public function testEmpty()
+    public function testEmpty(): void
     {
         $propertyPhpdoc = new PropertyPhpdoc();
 
@@ -26,7 +28,7 @@ class PropertyPhpdocTest extends PrettyPrinterTestCase
         $this->assertSame('', $generatedCode);
     }
 
-    public function testOneTag()
+    public function testOneTag(): void
     {
         $propertyPhpdoc = (new PropertyPhpdoc())
             ->setVariableTag(new VariableTag('Memio\Memio\MyClass'))

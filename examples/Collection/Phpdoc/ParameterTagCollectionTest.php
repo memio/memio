@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -16,7 +18,7 @@ use Memio\Model\Phpdoc\ParameterTag;
 
 class ParameterTagCollectionTest extends PrettyPrinterTestCase
 {
-    public function testZeroParameterTags()
+    public function testZeroParameterTags(): void
     {
         $parameterTags = [];
 
@@ -25,7 +27,7 @@ class ParameterTagCollectionTest extends PrettyPrinterTestCase
         $this->assertSame('', $generatedCode);
     }
 
-    public function testOneParameterTag()
+    public function testOneParameterTag(): void
     {
         $parameterTags = [
             new ParameterTag('string', 'filename'),
@@ -36,7 +38,7 @@ class ParameterTagCollectionTest extends PrettyPrinterTestCase
         $this->assertSame('@param string $filename', $generatedCode);
     }
 
-    public function testThreeParameterTags()
+    public function testThreeParameterTags(): void
     {
         $parameterTags = [
             new ParameterTag('Symfony\Component\HttpFoundation\Request', 'request'),

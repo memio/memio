@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Memio project.
  *
@@ -16,7 +18,7 @@ use Memio\Model\Phpdoc\VariableTag;
 
 class VariableTagTest extends PrettyPrinterTestCase
 {
-    public function testType()
+    public function testType(): void
     {
         $propertyTag = new VariableTag('string');
 
