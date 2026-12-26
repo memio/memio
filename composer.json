@@ -23,11 +23,11 @@
         "psr-4": { "Memio\\Memio\\Examples\\": "examples" }
     },
     "require": {
-        "memio/linter": "^4.0.0-alpha4",
-        "memio/model": "^4.0.0-alpha5",
-        "memio/pretty-printer": "^4.0.0-alpha4",
-        "memio/twig-template-engine": "^4.0.0-alpha7",
-        "memio/validator": "^4.0.0-alpha4",
+        "memio/linter": "^4.2",
+        "memio/model": "^4.2",
+        "memio/pretty-printer": "^4.2",
+        "memio/twig-template-engine": "^4.2",
+        "memio/validator": "^4.2",
         "php": "^8.2"
     },
     "require-dev": {

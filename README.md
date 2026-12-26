@@ -11,13 +11,17 @@ Memio is a library, it allows you to describe PHP code by building "Model" class
 Install using [Composer](https://getcomposer.org/download):
 
 ```console
-$ composer config minimum-stability alpha
-$ composer config prefer-stable true
-$ composer require memio/memio:^4.0@alpha
+$ composer require memio/memio:^4.2
 ```
 
-> **Note**: the first two commands are only needed while Memio 4 is in alpha,
-> because it depends on other Memio packages which are also in alpha.
+On an older PHP version, install an older Memio:
+
+| Memio    | PHP              |
+|----------|------------------|
+| `^4.2`   | `^8.2`           |
+| `~4.1.0` | `^8.1`           |
+| `~4.0.0` | `^8.0`           |
+| `^3.0`   | `^7.2 \|\| ^8.0` |
 
 ## Full example
 

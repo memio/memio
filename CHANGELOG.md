@@ -1,13 +1,6 @@
 # CHANGELOG
 
-## 4.0.0-alpha6: Trailing commas, multiline constructors
-
-* added a comma after the last argument, when arguments are on many lines
-  (via memio/twig-template-engine)
-* constructors with arguments now always have each one on its own line
-  (via memio/twig-template-engine)
-
-## 4.0.0-alpha5: PHP 8.2 requirement, readonly classes and typed constants
+## 4.2.0: PHP 8.2 requirement, readonly classes and typed constants
 
 Dropped support for PHP <8.2
 
@@ -17,14 +10,7 @@ Dropped support for PHP <8.2
 * `callable` properties and redundant types (e.g. `bool|true`) are now rejected (via memio/linter)
 * upgraded dev tooling to PHP 8.2 rules, PHPUnit 11
 
-## 4.0.0-alpha4: PSR-12 methods
-
-* removed the space printed before the colon of return types: `getName(): string`
-  (via memio/twig-template-engine)
-* `abstract` is now printed before the visibility: `abstract public function`
-  (via memio/twig-template-engine)
-
-## 4.0.0-alpha3: PHP 8.1 requirement, enum and readonly support
+## 4.1.0: PHP 8.1 requirement, enums, readonly and PSR-12
 
 Dropped support for PHP <8.1
 
@@ -34,11 +20,21 @@ Dropped support for PHP <8.1
 * arguments with an object type can now default to a new object, an enum case or a constant
 * upgraded dev tooling to PHP 8.1 rules
 * removed the Composer security bypass, Twig 3.32.1 can be installed with PHP 8.1
+* removed the space printed before the colon of return types: `getName(): string`
+  (via memio/twig-template-engine)
+* `abstract` is now printed before the visibility: `abstract public function`
+  (via memio/twig-template-engine)
+* added a comma after the last argument, when arguments are on many lines
+  (via memio/twig-template-engine)
+* constructors with arguments now always have each one on its own line
+  (via memio/twig-template-engine)
 
-## 4.0.0-alpha2: PHP 8.0 requirement, constructor promotion constraint
+## 4.0.0: PHP 8.0 requirement, attributes, union types and constructor promotion
 
 Dropped support for PHP <8.0
 
+* added support for nullable typehints (via memio/model v4)
+* added support for return typehints (via memio/model v4)
 * wired OnlyConstructorCanHavePromotedArguments constraint (via memio/linter)
 * added `declare(strict_types=1)` to generated files, unless `File::removeStrict()` is called
 * added property types, `final` methods, variadic arguments, attributes, union types
@@ -48,12 +44,6 @@ Dropped support for PHP <8.0
 * fixed default values set to `0`, which weren't printed
 * fixed ObjectArgumentCanOnlyDefaultToNull constraint, which was checked against classes instead of arguments
 * upgraded dev tooling (PHP CS Fixer 3, PHPStan 2, Rector 2, PHPUnit 9.6)
-
-## 4.0.0-alpha1: PHP 7.4 requirement, nullable and return typehints
-
-* dropped support for PHP < 7.4
-* added support for nullable typehints (via memio/model v4)
-* added support for return typehints (via memio/model v4)
 
 ## v3.0.2: Fixed Model v3 usage
 
