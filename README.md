@@ -11,8 +11,11 @@ Memio is a library, it allows you to describe PHP code by building "Model" class
 Install using [Composer](https://getcomposer.org/download):
 
 ```console
-$ composer require memio/memio:^4.0@alpha
+$ composer require memio/memio:^4.0
 ```
+
+> **Note**: Twig no longer fixes security issues for PHP 8.0, so Composer refuses to install it there.
+> Upgrade to PHP 8.1 and Memio 4.1, or run `composer config audit.block-insecure false` first.
 
 ## Full example
 
