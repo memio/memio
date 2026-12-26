@@ -11,13 +11,8 @@ Memio is a library, it allows you to describe PHP code by building "Model" class
 Install using [Composer](https://getcomposer.org/download):
 
 ```console
-$ composer config minimum-stability alpha
-$ composer config prefer-stable true
-$ composer require memio/memio:^4.0@alpha
+$ composer require memio/memio:^4.1
 ```
-
-> **Note**: the first two commands are only needed while Memio 4 is in alpha,
-> because it depends on other Memio packages which are also in alpha.
 
 ## Full example
 
@@ -68,7 +63,7 @@ class MyService
 {
     public function __construct(
         private readonly DateTimeImmutable $createdAt,
-        private readonly string $filename
+        private readonly string $filename,
     ) {
     }
 }

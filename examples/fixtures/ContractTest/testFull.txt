@@ -6,7 +6,7 @@ interface MyInterface extends FirstContract, SecondContract
     public function firstMethod(
         DateTime $firstArgument,
         array $secondArgument,
-        mixed $thirdArgument
+        mixed $thirdArgument,
     );
 
     public function secondMethod();
