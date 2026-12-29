@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 4.4.0: PHP 8.4 requirement, property hooks, set visibility and final properties
+
+Dropped support for PHP <8.4
+
+* added property hooks with the `Hook` model, and properties in interfaces
+  (via memio/model and memio/twig-template-engine)
+* added set visibility to properties and promoted arguments, e.g. `public private(set)`
+* added `final` properties
+* wired the constraints for those new features (via memio/linter)
+* upgraded dev tooling to PHP 8.4 rules
+
 ## 4.3.0: PHP 8.3 requirement, traits
 
 Dropped support for PHP <8.3

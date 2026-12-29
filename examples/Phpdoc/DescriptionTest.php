@@ -29,7 +29,7 @@ class DescriptionTest extends PrettyPrinterTestCase
 
     public function testLongDescription(): void
     {
-        $description = (new Description('Long descriptions are put on many lines'))
+        $description = new Description('Long descriptions are put on many lines')
             ->addEmptyLine()
             ->addLine('It can also have empty lines')
         ;

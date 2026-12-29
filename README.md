@@ -11,14 +11,15 @@ Memio is a library, it allows you to describe PHP code by building "Model" class
 Install using [Composer](https://getcomposer.org/download):
 
 ```console
-$ composer require memio/memio:^4.3
+$ composer require memio/memio:^4.4
 ```
 
 On an older PHP version, install an older Memio:
 
 | Memio    | PHP              |
 |----------|------------------|
-| `^4.3`   | `^8.3`           |
+| `^4.4`   | `^8.4`           |
+| `~4.3.0` | `^8.3`           |
 | `~4.2.0` | `^8.2`           |
 | `~4.1.0` | `^8.1`           |
 | `~4.0.0` | `^8.0`           |

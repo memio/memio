@@ -32,7 +32,7 @@ class StructurePhpdocTest extends PrettyPrinterTestCase
 
     public function testOneTag(): void
     {
-        $structurePhpdoc = (new StructurePhpdoc())
+        $structurePhpdoc = new StructurePhpdoc()
             ->setApiTag(new ApiTag())
         ;
 
@@ -43,9 +43,9 @@ class StructurePhpdocTest extends PrettyPrinterTestCase
 
     public function testFull(): void
     {
-        $structurePhpdoc = (new StructurePhpdoc())
+        $structurePhpdoc = new StructurePhpdoc()
             ->setDescription(
-                (new Description('Short description'))
+                new Description('Short description')
                 ->addEmptyLine()
                 ->addLine('Longer description'),
             )

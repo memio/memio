@@ -56,15 +56,15 @@ class PropertyCollectionTest extends PrettyPrinterTestCase
     public function testPhpdocProperties(): void
     {
         $properties = [
-            (new Property('myString'))
+            new Property('myString')
                 ->setPhpdoc(
-                    (new PropertyPhpdoc())
+                    new PropertyPhpdoc()
                     ->setVariableTag(new VariableTag('string')),
                 ),
             new Property('dateTime'),
-            (new Property('arrayObject'))
+            new Property('arrayObject')
                 ->setPhpdoc(
-                    (new PropertyPhpdoc())
+                    new PropertyPhpdoc()
                     ->setVariableTag(new VariableTag('array')),
                 ),
             new Property('isEnabled'),

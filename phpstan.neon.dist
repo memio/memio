@@ -3,7 +3,7 @@ includes:
 
 parameters:
   level: 0
-  phpVersion: 80300
+  phpVersion: 80400
   bootstrapFiles:
     - vendor/autoload.php
   paths:

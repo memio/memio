@@ -23,12 +23,12 @@
         "psr-4": { "Memio\\Memio\\Examples\\": "examples" }
     },
     "require": {
-        "memio/linter": "^4.3",
-        "memio/model": "^4.3",
-        "memio/pretty-printer": "^4.3",
-        "memio/twig-template-engine": "^4.3",
-        "memio/validator": "^4.3",
-        "php": "^8.3"
+        "memio/linter": "^4.4",
+        "memio/model": "^4.4",
+        "memio/pretty-printer": "^4.4",
+        "memio/twig-template-engine": "^4.4",
+        "memio/validator": "^4.4",
+        "php": "^8.4"
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.88",

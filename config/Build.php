@@ -27,8 +27,10 @@ class Build
         $argumentValidator->add(new \Memio\Linter\IntersectionTypeCanOnlyHaveObjects());
         $argumentValidator->add(new \Memio\Linter\ObjectArgumentCanOnlyDefaultToNull());
         $argumentValidator->add(new \Memio\Linter\OnlyArgumentsCanBeCallable());
+        $argumentValidator->add(new \Memio\Linter\PropertyWithSetVisibilityMustHaveType());
         $argumentValidator->add(new \Memio\Linter\ReadonlyArgumentMustHaveType());
         $argumentValidator->add(new \Memio\Linter\ReturnOnlyTypesCanOnlyBeUsedByMethods());
+        $argumentValidator->add(new \Memio\Linter\SetVisibilityCannotBeWiderThanVisibility());
         $argumentValidator->add(new \Memio\Linter\TypeCannotBeRedundant());
 
         $collectionValidator = new \Memio\Validator\ModelValidator\CollectionValidator();
@@ -42,13 +44,22 @@ class Build
         $constantValidator->add(new \Memio\Linter\TypeCannotBeRedundant());
 
         $propertyValidator = new \Memio\Validator\ModelValidator\PropertyValidator();
+        $propertyValidator->add(new \Memio\Linter\GetOnlyVirtualPropertyCannotHaveSetVisibility());
+        $propertyValidator->add(new \Memio\Linter\HookedPropertyCannotBeReadonly());
+        $propertyValidator->add(new \Memio\Linter\HookedPropertyCannotBeStatic());
         $propertyValidator->add(new \Memio\Linter\IntersectionTypeCanOnlyHaveObjects());
         $propertyValidator->add(new \Memio\Linter\OnlyArgumentsCanBeCallable());
+        $propertyValidator->add(new \Memio\Linter\PropertyCanOnlyHaveOneGetAndOneSetHook());
+        $propertyValidator->add(new \Memio\Linter\PropertyCannotBeBothFinalAndPrivate());
+        $propertyValidator->add(new \Memio\Linter\PropertyWithSetVisibilityMustHaveType());
         $propertyValidator->add(new \Memio\Linter\ReadonlyPropertyCannotBeStatic());
         $propertyValidator->add(new \Memio\Linter\ReadonlyPropertyCannotHaveDefaultValue());
         $propertyValidator->add(new \Memio\Linter\ReadonlyPropertyMustHaveType());
         $propertyValidator->add(new \Memio\Linter\ReturnOnlyTypesCanOnlyBeUsedByMethods());
+        $propertyValidator->add(new \Memio\Linter\SetVisibilityCannotBeWiderThanVisibility());
+        $propertyValidator->add(new \Memio\Linter\StaticPropertyCannotHaveSetVisibility());
         $propertyValidator->add(new \Memio\Linter\TypeCannotBeRedundant());
+        $propertyValidator->add(new \Memio\Linter\VirtualPropertyCannotHaveDefaultValue());
 
         $methodValidator = new \Memio\Validator\ModelValidator\MethodValidator($argumentValidator, $collectionValidator);
         $methodValidator->add(new \Memio\Linter\AbstractMethodCannotHaveBody());
@@ -63,12 +74,16 @@ class Build
         $mixinMethodValidator->add(new \Memio\Linter\MethodCannotBeBothAbstractAndFinal());
         $mixinMethodValidator->add(new \Memio\Linter\OnlyConstructorCanHavePromotedArguments());
 
-        $contractValidator = new \Memio\Validator\ModelValidator\ContractValidator($collectionValidator, $methodValidator, $constantValidator);
+        $contractValidator = new \Memio\Validator\ModelValidator\ContractValidator($collectionValidator, $methodValidator, $constantValidator, $propertyValidator);
         $contractValidator->add(new \Memio\Linter\InterfaceConstantsCanOnlyBePublic());
         $contractValidator->add(new \Memio\Linter\InterfaceMethodsCanOnlyBePublic());
         $contractValidator->add(new \Memio\Linter\InterfaceMethodsCannotBeFinal());
         $contractValidator->add(new \Memio\Linter\InterfaceMethodsCannotBeStatic());
         $contractValidator->add(new \Memio\Linter\InterfaceMethodsCannotHaveBody());
+        $contractValidator->add(new \Memio\Linter\InterfacePropertiesCanOnlyBePublic());
+        $contractValidator->add(new \Memio\Linter\InterfacePropertiesCannotBeFinal());
+        $contractValidator->add(new \Memio\Linter\InterfacePropertiesMustHaveHooks());
+        $contractValidator->add(new \Memio\Linter\InterfacePropertyHooksCannotHaveBody());
 
         $objectValidator = new \Memio\Validator\ModelValidator\ObjectValidator($collectionValidator, $methodValidator, $constantValidator, $propertyValidator);
         $objectValidator->add(new \Memio\Linter\ConcreteClassMethodsCannotBeAbstract());
@@ -77,6 +92,7 @@ class Build
         $objectValidator->add(new \Memio\Linter\ReadonlyObjectMixinPropertiesMustBeReadonly());
         $objectValidator->add(new \Memio\Linter\ReadonlyObjectPropertiesCannotBeStatic());
         $objectValidator->add(new \Memio\Linter\ReadonlyObjectPropertiesCannotHaveDefaultValue());
+        $objectValidator->add(new \Memio\Linter\ReadonlyObjectPropertiesCannotHaveHooks());
         $objectValidator->add(new \Memio\Linter\ReadonlyObjectPropertiesMustHaveType());
 
         $enumValidator = new \Memio\Validator\ModelValidator\EnumValidator($collectionValidator, $methodValidator, $constantValidator);

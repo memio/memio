@@ -37,14 +37,14 @@ class MixinTest extends PrettyPrinterTestCase
 
     public function testFull(): void
     {
-        $mixin = (new Mixin('Vendor\Project\HasTimestamps'))
-            ->setPhpdoc((new StructurePhpdoc())->setDescription(new Description('Knows when it was created')))
+        $mixin = new Mixin('Vendor\Project\HasTimestamps')
+            ->setPhpdoc(new StructurePhpdoc()->setDescription(new Description('Knows when it was created')))
             ->addMixin(new Mixin('Vendor\Project\HasClock'))
             ->addMixin(new Mixin('Vendor\Project\HasTimezone'))
-            ->addConstant((new Constant('FORMAT', "'c'"))->makePrivate())
-            ->addProperty((new Property('createdAt'))->setType('DateTimeImmutable'))
-            ->addMethod((new Method('getCreatedAt'))->setReturnType('DateTimeImmutable')->setBody('        return $this->createdAt;'))
-            ->addMethod((new Method('getId'))->makePrivate()->makeAbstract()->setReturnType('int'))
+            ->addConstant(new Constant('FORMAT', "'c'")->makePrivate())
+            ->addProperty(new Property('createdAt')->setType('DateTimeImmutable'))
+            ->addMethod(new Method('getCreatedAt')->setReturnType('DateTimeImmutable')->setBody('        return $this->createdAt;'))
+            ->addMethod(new Method('getId')->makePrivate()->makeAbstract()->setReturnType('int'))
         ;
 
         $generatedCode = $this->prettyPrinter->generateCode($mixin);
@@ -54,10 +54,10 @@ class MixinTest extends PrettyPrinterTestCase
 
     public function testInObject(): void
     {
-        $objekt = (new Objekt('Vendor\Project\User'))
+        $objekt = new Objekt('Vendor\Project\User')
             ->addMixin(new Mixin('Vendor\Project\HasName'))
             ->addMixin(new Mixin('Vendor\Project\HasEmail'))
-            ->addProperty((new Property('id'))->setType('int'))
+            ->addProperty(new Property('id')->setType('int'))
         ;
 
         $generatedCode = $this->prettyPrinter->generateCode($objekt);
@@ -67,7 +67,7 @@ class MixinTest extends PrettyPrinterTestCase
 
     public function testAloneInObject(): void
     {
-        $objekt = (new Objekt('Vendor\Project\User'))
+        $objekt = new Objekt('Vendor\Project\User')
             ->addMixin(new Mixin('Vendor\Project\HasName'))
         ;
 
@@ -78,7 +78,7 @@ class MixinTest extends PrettyPrinterTestCase
 
     public function testInEnum(): void
     {
-        $enum = (new Enum('Vendor\Project\Status'))
+        $enum = new Enum('Vendor\Project\Status')
             ->addMixin(new Mixin('Vendor\Project\HasLabel'))
             ->addCase(new EnumCase('Draft'))
         ;
@@ -90,9 +90,9 @@ class MixinTest extends PrettyPrinterTestCase
 
     public function testFile(): void
     {
-        $file = (new File('src/Vendor/Project/HasName.php'))->setStructure(
-            (new Mixin('Vendor\Project\HasName'))
-                ->addProperty((new Property('name'))->setType('string')),
+        $file = new File('src/Vendor/Project/HasName.php')->setStructure(
+            new Mixin('Vendor\Project\HasName')
+                ->addProperty(new Property('name')->setType('string')),
         );
 
         $generatedCode = $this->prettyPrinter->generateCode($file);

@@ -33,7 +33,7 @@ class FileTest extends PrettyPrinterTestCase
 
     public function testEmpty(): void
     {
-        $file = (new File(self::FILENAME))
+        $file = new File(self::FILENAME)
             ->setStructure(new Objekt(self::FULLY_QUALIFIED_NAME))
         ;
 
@@ -44,7 +44,7 @@ class FileTest extends PrettyPrinterTestCase
 
     public function testWithLicense(): void
     {
-        $file = (new File(self::FILENAME))
+        $file = new File(self::FILENAME)
             ->setLicensePhpdoc(new LicensePhpdoc(self::PROJECT_NAME, self::AUTHOR_NAME, self::AUTHOR_EMAIL))
 
             ->setStructure(new Objekt(self::FULLY_QUALIFIED_NAME))
@@ -57,11 +57,11 @@ class FileTest extends PrettyPrinterTestCase
 
     public function testFull(): void
     {
-        $file = (new File(self::FILENAME))
+        $file = new File(self::FILENAME)
             ->addFullyQualifiedName(new FullyQualifiedName('DateTime'))
 
             ->setStructure(
-                (new Objekt(self::FULLY_QUALIFIED_NAME))
+                new Objekt(self::FULLY_QUALIFIED_NAME)
                 ->addConstant(new Constant('FIRST_CONSTANT', '0'))
                 ->addConstant(new Constant('SECOND_CONSTANT', "'meh'"))
 
@@ -69,7 +69,7 @@ class FileTest extends PrettyPrinterTestCase
                 ->addProperty(new Property('secondProperty'))
 
                 ->addMethod(
-                    (new Method('firstMethod'))
+                    new Method('firstMethod')
                     ->addArgument(new Argument('DateTime', 'firstArgument'))
                     ->addArgument(new Argument('array', 'secondArgument'))
                     ->addArgument(new Argument('mixed', 'thirdArgument')),
@@ -84,7 +84,7 @@ class FileTest extends PrettyPrinterTestCase
 
     public function testWithoutStrictTypes(): void
     {
-        $file = (new File(self::FILENAME))
+        $file = new File(self::FILENAME)
             ->removeStrict()
             ->setStructure(new Objekt(self::FULLY_QUALIFIED_NAME))
         ;
