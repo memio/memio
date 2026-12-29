@@ -56,6 +56,12 @@ class Build
         $methodValidator->add(new \Memio\Linter\MethodCannotBeBothAbstractAndStatic());
         $methodValidator->add(new \Memio\Linter\OnlyConstructorCanHavePromotedArguments());
 
+        // Unlike the ones in classes, abstract methods in traits can be private or static
+        $mixinMethodValidator = new \Memio\Validator\ModelValidator\MethodValidator($argumentValidator, $collectionValidator);
+        $mixinMethodValidator->add(new \Memio\Linter\AbstractMethodCannotHaveBody());
+        $mixinMethodValidator->add(new \Memio\Linter\MethodCannotBeBothAbstractAndFinal());
+        $mixinMethodValidator->add(new \Memio\Linter\OnlyConstructorCanHavePromotedArguments());
+
         $contractValidator = new \Memio\Validator\ModelValidator\ContractValidator($collectionValidator, $methodValidator, $constantValidator);
         $contractValidator->add(new \Memio\Linter\InterfaceConstantsCanOnlyBePublic());
         $contractValidator->add(new \Memio\Linter\InterfaceMethodsCanOnlyBePublic());
@@ -66,6 +72,8 @@ class Build
         $objectValidator = new \Memio\Validator\ModelValidator\ObjectValidator($collectionValidator, $methodValidator, $constantValidator, $propertyValidator);
         $objectValidator->add(new \Memio\Linter\ConcreteClassMethodsCannotBeAbstract());
         $objectValidator->add(new \Memio\Linter\ReadonlyObjectCanOnlyExtendReadonlyObject());
+        $objectValidator->add(new \Memio\Linter\MixinCannotBeUsedTwice());
+        $objectValidator->add(new \Memio\Linter\ReadonlyObjectMixinPropertiesMustBeReadonly());
         $objectValidator->add(new \Memio\Linter\ReadonlyObjectPropertiesCannotBeStatic());
         $objectValidator->add(new \Memio\Linter\ReadonlyObjectPropertiesMustHaveType());
 
@@ -74,8 +82,14 @@ class Build
         $enumValidator->add(new \Memio\Linter\EnumCannotHaveReservedMethods());
         $enumValidator->add(new \Memio\Linter\EnumCaseValuesMustMatchBackingType());
         $enumValidator->add(new \Memio\Linter\EnumMethodsCannotBeAbstract());
+        $enumValidator->add(new \Memio\Linter\EnumMixinsCannotHaveProperties());
+        $enumValidator->add(new \Memio\Linter\MixinCannotBeUsedTwice());
 
-        $fileValidator = new \Memio\Validator\ModelValidator\FileValidator($contractValidator, $objectValidator, $enumValidator);
+        $mixinValidator = new \Memio\Validator\ModelValidator\MixinValidator($collectionValidator, $mixinMethodValidator, $constantValidator, $propertyValidator);
+        $mixinValidator->add(new \Memio\Linter\MixinCannotBeUsedTwice());
+        $mixinValidator->add(new \Memio\Linter\MixinCannotUseItself());
+
+        $fileValidator = new \Memio\Validator\ModelValidator\FileValidator($contractValidator, $objectValidator, $enumValidator, $mixinValidator);
 
         $linter = new Validator();
         $linter->add($argumentValidator);
@@ -86,6 +100,7 @@ class Build
         $linter->add($contractValidator);
         $linter->add($objectValidator);
         $linter->add($enumValidator);
+        $linter->add($mixinValidator);
         $linter->add($fileValidator);
 
         return $linter;
@@ -105,6 +120,7 @@ class Build
         $line->add(new \Memio\TwigTemplateEngine\TwigExtension\Line\EnumLineStrategy());
         $line->add(new \Memio\TwigTemplateEngine\TwigExtension\Line\FileLineStrategy());
         $line->add(new \Memio\TwigTemplateEngine\TwigExtension\Line\MethodPhpdocLineStrategy());
+        $line->add(new \Memio\TwigTemplateEngine\TwigExtension\Line\MixinLineStrategy());
         $line->add(new \Memio\TwigTemplateEngine\TwigExtension\Line\ObjectLineStrategy());
         $line->add(new \Memio\TwigTemplateEngine\TwigExtension\Line\StructurePhpdocLineStrategy());
 

@@ -16,16 +16,20 @@ at checking syntax errors and the like:
 * Enum Case values must match the backing type
 * Enum cannot have methods reserved by PHP (e.g. `__construct`, `cases`)
 * Enum Methods cannot be abstract
+* Enum cannot use a trait that has properties
 * Intersection type can only have objects
 * Method cannot be abstract and have a body
 * Method cannot be both abstract and final
-* Method cannot be both abstract and private
-* Method cannot be both abstract and static
+* Method cannot be both abstract and private (except in traits)
+* Method cannot be both abstract and static (except in traits)
+* Mixin cannot be used twice
+* Mixin cannot use itself
 * Object Argument can only default to null, a new object, an enum case or a constant
 * Only Arguments can be callable (Constants, Properties and promoted Arguments cannot)
 * Only constructor can have promoted Arguments
 * Readonly Argument must have a type
 * Readonly Object can only extend a readonly Object (and the other way around)
+* Readonly Object can only use traits with readonly properties
 * Readonly Object Properties cannot be static
 * Readonly Object Properties must have a type
 * Readonly Property cannot be static

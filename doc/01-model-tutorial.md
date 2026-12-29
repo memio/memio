@@ -16,7 +16,8 @@ In this tutorial, we'll see how to:
 7. Generate Constant and default values
 8. Generate Class and Interface
 9. Generate Enum
-10. Generate File
+10. Generate Trait
+11. Generate File
 
 ## 1. Generating a chunk of code (e.g. a single argument)
 
@@ -334,7 +335,65 @@ enum Status: string
 
 Without a backing type, cases don't have a value: `new EnumCase('Draft')`.
 
-## 10. Generating File
+## 10. Generating Trait
+
+`trait` is also a reserved keyword in PHP, so Memio provides `Mixin`. It can have
+constants, properties and methods, and it can use other traits:
+
+```php
+use Memio\Model\Mixin;
+
+$hasName = (new Mixin('Vendor\Project\HasName'))
+    ->addProperty((new Property('name'))->setType('string'))
+    ->addMethod((new Method('getName'))
+        ->setReturnType('string')
+        ->setBody('        return $this->name;')
+    )
+;
+
+echo $prettyPrinter->generateCode($hasName);
+```
+
+This will output:
+
+```php
+trait HasName
+{
+    private string $name;
+
+    public function getName(): string
+    {
+        return $this->name;
+    }
+}
+```
+
+To use it in an `Objekt`, an `Enum` or another `Mixin`, call `addMixin()`:
+
+```php
+$user = (new Objekt('Vendor\Project\User'))
+    ->addMixin($hasName)
+    ->addProperty((new Property('id'))->setType('int'))
+;
+
+echo $prettyPrinter->generateCode($user);
+```
+
+This will output:
+
+```php
+class User
+{
+    use HasName;
+
+    private int $id;
+}
+```
+
+> **Note**: Memio doesn't generate `insteadof` and `as`, which PHP provides to
+> resolve conflicts between traits.
+
+## 11. Generating File
 
 Finally, we can generate a whole `File`:
 

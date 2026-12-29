@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 4.3.0: traits
+
+* added traits with the `Mixin` model, which classes, enums and other traits can use with `addMixin()`
+  (via memio/model and memio/twig-template-engine)
+* wired the constraints for traits (via memio/linter)
+
 ## 4.2.0: PHP 8.2 requirement, readonly classes and typed constants
 
 Dropped support for PHP <8.2

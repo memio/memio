@@ -1,0 +1,7 @@
+enum Status
+{
+    use HasLabel;
+
+    case Draft;
+}
+

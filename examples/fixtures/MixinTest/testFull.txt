@@ -1,0 +1,20 @@
+/**
+ * Knows when it was created
+ */
+trait HasTimestamps
+{
+    use HasClock;
+    use HasTimezone;
+
+    private const FORMAT = 'c';
+
+    private DateTimeImmutable $createdAt;
+
+    public function getCreatedAt(): DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
+    abstract private function getId(): int;
+}
+
