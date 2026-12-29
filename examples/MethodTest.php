@@ -26,7 +26,7 @@ class MethodTest extends PrettyPrinterTestCase
         $body = <<<'EOT'
                     return [];
             EOT;
-        $method = (new Method('returnsSomething'))
+        $method = new Method('returnsSomething')
             ->setReturnType('array')
             ->setBody($body)
         ;
@@ -72,7 +72,7 @@ class MethodTest extends PrettyPrinterTestCase
         $body = <<<'EOT'
                     return [];
             EOT;
-        $method = (new Method('it_has_too_many_argument_yeah_yeah'))
+        $method = new Method('it_has_too_many_argument_yeah_yeah')
             ->addArgument(new Argument('int', 'argument1'))
             ->addArgument(new Argument('int', 'argument2'))
             ->setReturnType('array')
@@ -92,7 +92,7 @@ class MethodTest extends PrettyPrinterTestCase
             'bool' => 'catch',
         ];
         $phpdoc = new MethodPhpdoc();
-        $method = (new Method('handle'))
+        $method = new Method('handle')
             ->setPhpdoc($phpdoc)
         ;
         foreach ($arguments as $type => $name) {
@@ -107,7 +107,7 @@ class MethodTest extends PrettyPrinterTestCase
 
     public function testNoVisibility(): void
     {
-        $method = (new Method('it_has_phpspec_style'))
+        $method = new Method('it_has_phpspec_style')
             ->removeVisibility()
         ;
 
@@ -118,7 +118,7 @@ class MethodTest extends PrettyPrinterTestCase
 
     public function testPrivateVisibility(): void
     {
-        $method = (new Method('extractMe'))
+        $method = new Method('extractMe')
             ->makePrivate()
         ;
 
@@ -129,7 +129,7 @@ class MethodTest extends PrettyPrinterTestCase
 
     public function testProtectedVisibility(): void
     {
-        $method = (new Method('inheritanceIsBad'))
+        $method = new Method('inheritanceIsBad')
             ->makeProtected()
         ;
 
@@ -140,7 +140,7 @@ class MethodTest extends PrettyPrinterTestCase
 
     public function testStatic(): void
     {
-        $method = (new Method('method'))
+        $method = new Method('method')
             ->makeStatic()
         ;
 
@@ -155,7 +155,7 @@ class MethodTest extends PrettyPrinterTestCase
                     $length = strlen('Nobody expects the spanish inquisition');
             EOT;
 
-        $method = (new Method('method'))
+        $method = new Method('method')
             ->setBody($body)
         ;
 
@@ -166,7 +166,7 @@ class MethodTest extends PrettyPrinterTestCase
 
     public function testAbstract(): void
     {
-        $method = (new Method('method'))->makeAbstract();
+        $method = new Method('method')->makeAbstract();
 
         $generatedCode = $this->prettyPrinter->generateCode($method);
 
@@ -175,7 +175,7 @@ class MethodTest extends PrettyPrinterTestCase
 
     public function testFinal(): void
     {
-        $method = (new Method('isEnabled'))
+        $method = new Method('isEnabled')
             ->makeFinal()
         ;
 
@@ -186,7 +186,7 @@ class MethodTest extends PrettyPrinterTestCase
 
     public function testWithStaticReturnType(): void
     {
-        $method = (new Method('create'))
+        $method = new Method('create')
             ->makeStatic()
             ->setReturnType('static')
         ;
@@ -198,7 +198,7 @@ class MethodTest extends PrettyPrinterTestCase
 
     public function testWithUnionReturnType(): void
     {
-        $method = (new Method('find'))
+        $method = new Method('find')
             ->setReturnType('Vendor\Project\User|null')
         ;
 
@@ -209,8 +209,8 @@ class MethodTest extends PrettyPrinterTestCase
 
     public function testWithAttribute(): void
     {
-        $method = (new Method('list'))
-            ->addAttribute((new Attribute('Route'))->setArguments("'/users', name: \"users\""))
+        $method = new Method('list')
+            ->addAttribute(new Attribute('Route')->setArguments("'/users', name: \"users\""))
         ;
 
         $generatedCode = $this->prettyPrinter->generateCode($method);
@@ -220,8 +220,8 @@ class MethodTest extends PrettyPrinterTestCase
 
     public function testConstructorWithOneArgument(): void
     {
-        $method = (new Method('__construct'))
-            ->addArgument((new Argument('Vendor\Project\Mailer', 'mailer'))->makePrivate())
+        $method = new Method('__construct')
+            ->addArgument(new Argument('Vendor\Project\Mailer', 'mailer')->makePrivate())
         ;
 
         $generatedCode = $this->prettyPrinter->generateCode($method);
@@ -231,9 +231,9 @@ class MethodTest extends PrettyPrinterTestCase
 
     public function testWithMultilineVariadicArgument(): void
     {
-        $method = (new Method('__construct'))
+        $method = new Method('__construct')
             ->addArgument(new Argument('string', 'name'))
-            ->addArgument((new Argument('string', 'tags'))->makeVariadic())
+            ->addArgument(new Argument('string', 'tags')->makeVariadic())
         ;
 
         $generatedCode = $this->prettyPrinter->generateCode($method);
@@ -243,9 +243,9 @@ class MethodTest extends PrettyPrinterTestCase
 
     public function testWithPromotedArguments(): void
     {
-        $method = (new Method('__construct'))
-            ->addArgument((new Argument('Vendor\Project\Mailer', 'mailer'))->makePrivate())
-            ->addArgument((new Argument('?bool', 'debug'))->makeProtected())
+        $method = new Method('__construct')
+            ->addArgument(new Argument('Vendor\Project\Mailer', 'mailer')->makePrivate())
+            ->addArgument(new Argument('?bool', 'debug')->makeProtected())
         ;
 
         $generatedCode = $this->prettyPrinter->generateCode($method);
@@ -255,7 +255,7 @@ class MethodTest extends PrettyPrinterTestCase
 
     public function testWithNeverReturnType(): void
     {
-        $method = (new Method('stop'))
+        $method = new Method('stop')
             ->setReturnType('never')
             ->setBody('        exit;')
         ;
@@ -267,7 +267,7 @@ class MethodTest extends PrettyPrinterTestCase
 
     public function testWithOverrideAttribute(): void
     {
-        $method = (new Method('getName'))
+        $method = new Method('getName')
             ->addAttribute(new Attribute('Override'))
             ->setReturnType('(Countable&Vendor\Project\MyInterface)|null')
         ;

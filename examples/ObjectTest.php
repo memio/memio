@@ -39,11 +39,11 @@ class ObjectTest extends PrettyPrinterTestCase
 
     public function testWithPhpdoc(): void
     {
-        $object = (new Objekt(self::NAME))
+        $object = new Objekt(self::NAME)
             ->setPhpdoc(
-                (new StructurePhpdoc())
+                new StructurePhpdoc()
                 ->setDescription(
-                    (new Description('Short description'))
+                    new Description('Short description')
                     ->addEmptyLine()
                     ->addLine('Longer description'),
                 )
@@ -59,7 +59,7 @@ class ObjectTest extends PrettyPrinterTestCase
 
     public function testFinal(): void
     {
-        $object = (new Objekt(self::NAME))
+        $object = new Objekt(self::NAME)
             ->makeFinal()
         ;
 
@@ -70,10 +70,10 @@ class ObjectTest extends PrettyPrinterTestCase
 
     public function testReadonly(): void
     {
-        $object = (new Objekt(self::NAME))
+        $object = new Objekt(self::NAME)
             ->makeFinal()
             ->makeReadonly()
-            ->addProperty((new Property('id'))->setType('int'))
+            ->addProperty(new Property('id')->setType('int'))
         ;
 
         $generatedCode = $this->prettyPrinter->generateCode($object);
@@ -83,7 +83,7 @@ class ObjectTest extends PrettyPrinterTestCase
 
     public function testFull(): void
     {
-        $object = (new Objekt(self::NAME))
+        $object = new Objekt(self::NAME)
             ->extend(new Objekt('MyParent'))
 
             ->implement(new Contract('FirstContract'))
@@ -96,7 +96,7 @@ class ObjectTest extends PrettyPrinterTestCase
             ->addProperty(new Property('secondProperty'))
 
             ->addMethod(
-                (new Method('firstMethod'))
+                new Method('firstMethod')
                 ->addArgument(new Argument('DateTime', 'firstArgument'))
                 ->addArgument(new Argument('array', 'secondArgument'))
                 ->addArgument(new Argument('string', 'thirdArgument')),

@@ -31,9 +31,9 @@ class PropertyTest extends PrettyPrinterTestCase
 
     public function testWithPhpdoc(): void
     {
-        $property = (new Property('myClass'))
+        $property = new Property('myClass')
             ->setPhpdoc(
-                (new PropertyPhpdoc())
+                new PropertyPhpdoc()
                 ->setVariableTag(new VariableTag('Memio\Memio\MyClass')),
             )
         ;
@@ -45,7 +45,7 @@ class PropertyTest extends PrettyPrinterTestCase
 
     public function testPublicVisibility(): void
     {
-        $property = (new Property('dto'))
+        $property = new Property('dto')
             ->makePublic()
         ;
 
@@ -56,7 +56,7 @@ class PropertyTest extends PrettyPrinterTestCase
 
     public function testProtectedVisibility(): void
     {
-        $property = (new Property('inheritanceIsBad'))
+        $property = new Property('inheritanceIsBad')
             ->makeProtected()
         ;
 
@@ -67,7 +67,7 @@ class PropertyTest extends PrettyPrinterTestCase
 
     public function testStatic(): void
     {
-        $property = (new Property('property'))
+        $property = new Property('property')
             ->makeStatic()
         ;
 
@@ -78,7 +78,7 @@ class PropertyTest extends PrettyPrinterTestCase
 
     public function testDefaultValue(): void
     {
-        $property = (new Property('property'))
+        $property = new Property('property')
             ->setDefaultValue("'default'")
         ;
 
@@ -89,7 +89,7 @@ class PropertyTest extends PrettyPrinterTestCase
 
     public function testType(): void
     {
-        $property = (new Property('createdAt'))
+        $property = new Property('createdAt')
             ->setType('DateTimeInterface')
         ;
 
@@ -100,7 +100,7 @@ class PropertyTest extends PrettyPrinterTestCase
 
     public function testNullableType(): void
     {
-        $property = (new Property('createdAt'))
+        $property = new Property('createdAt')
             ->setType('?Vendor\Project\MyClass')
         ;
 
@@ -111,7 +111,7 @@ class PropertyTest extends PrettyPrinterTestCase
 
     public function testUnionType(): void
     {
-        $property = (new Property('identifier'))
+        $property = new Property('identifier')
             ->setType('int|string|null')
             ->setDefaultValue('null')
         ;
@@ -123,7 +123,7 @@ class PropertyTest extends PrettyPrinterTestCase
 
     public function testStaticType(): void
     {
-        $property = (new Property('count'))
+        $property = new Property('count')
             ->makeStatic()
             ->setType('int')
             ->setDefaultValue('0')
@@ -136,8 +136,8 @@ class PropertyTest extends PrettyPrinterTestCase
 
     public function testAttribute(): void
     {
-        $property = (new Property('name'))
-            ->addAttribute((new Attribute('Column'))->setArguments("name: 'full_name', length: 255"))
+        $property = new Property('name')
+            ->addAttribute(new Attribute('Column')->setArguments("name: 'full_name', length: 255"))
             ->setType('string')
         ;
 
@@ -148,7 +148,7 @@ class PropertyTest extends PrettyPrinterTestCase
 
     public function testReadonly(): void
     {
-        $model = (new Property('id'))->makeReadonly()->setType('int');
+        $model = new Property('id')->makeReadonly()->setType('int');
 
         $generatedCode = $this->prettyPrinter->generateCode($model);
 
@@ -157,7 +157,7 @@ class PropertyTest extends PrettyPrinterTestCase
 
     public function testIntersectionType(): void
     {
-        $model = (new Property('items'))->setType('Countable&Vendor\Project\Items');
+        $model = new Property('items')->setType('Countable&Vendor\Project\Items');
 
         $generatedCode = $this->prettyPrinter->generateCode($model);
 
@@ -166,7 +166,7 @@ class PropertyTest extends PrettyPrinterTestCase
 
     public function testUnionOfIntersectionTypes(): void
     {
-        $model = (new Property('items'))->setType('(Countable&Vendor\Project\MyInterface)|null')->setDefaultValue('null');
+        $model = new Property('items')->setType('(Countable&Vendor\Project\MyInterface)|null')->setDefaultValue('null');
 
         $generatedCode = $this->prettyPrinter->generateCode($model);
 
@@ -175,10 +175,37 @@ class PropertyTest extends PrettyPrinterTestCase
 
     public function testTrueType(): void
     {
-        $model = (new Property('isEnabled'))->setType('true');
+        $model = new Property('isEnabled')->setType('true');
 
         $generatedCode = $this->prettyPrinter->generateCode($model);
 
         $this->assertSame('    private true $isEnabled;', $generatedCode);
+    }
+
+    public function testSetVisibility(): void
+    {
+        $model = new Property('name')->makePublic()->makePrivateSet()->setType('string');
+
+        $generatedCode = $this->prettyPrinter->generateCode($model);
+
+        $this->assertSame('    public private(set) string $name;', $generatedCode);
+    }
+
+    public function testFinal(): void
+    {
+        $model = new Property('name')->makePublic()->makeFinal()->setType('string');
+
+        $generatedCode = $this->prettyPrinter->generateCode($model);
+
+        $this->assertSame('    final public string $name;', $generatedCode);
+    }
+
+    public function testAllModifiers(): void
+    {
+        $model = new Property('name')->makeFinal()->makePublic()->makeProtectedSet()->makeReadonly()->setType('string');
+
+        $generatedCode = $this->prettyPrinter->generateCode($model);
+
+        $this->assertSame('    final public protected(set) readonly string $name;', $generatedCode);
     }
 }

@@ -1,0 +1,8 @@
+    public string $name = 'jane' {
+        get {
+            return ucfirst($this->name);
+        }
+        set {
+            $this->name = trim($value);
+        }
+    }

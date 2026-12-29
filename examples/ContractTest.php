@@ -38,11 +38,11 @@ class ContractTest extends PrettyPrinterTestCase
 
     public function testWithPhpdoc(): void
     {
-        $object = (new Contract(self::NAME))
+        $object = new Contract(self::NAME)
             ->setPhpdoc(
-                (new StructurePhpdoc())
+                new StructurePhpdoc()
                 ->setDescription(
-                    (new Description('Short description'))
+                    new Description('Short description')
                     ->addEmptyLine()
                     ->addLine('Longer description'),
                 )
@@ -58,7 +58,7 @@ class ContractTest extends PrettyPrinterTestCase
 
     public function testFull(): void
     {
-        $contract = (new Contract(self::NAME))
+        $contract = new Contract(self::NAME)
             ->extend(new Contract('FirstContract'))
             ->extend(new Contract('SecondContract'))
 
@@ -66,7 +66,7 @@ class ContractTest extends PrettyPrinterTestCase
             ->addConstant(new Constant('SECOND_CONSTANT', "'meh'"))
 
             ->addMethod(
-                (new Method('firstMethod'))
+                new Method('firstMethod')
                 ->addArgument(new Argument('DateTime', 'firstArgument'))
                 ->addArgument(new Argument('array', 'secondArgument'))
                 ->addArgument(new Argument('mixed', 'thirdArgument')),
@@ -81,9 +81,9 @@ class ContractTest extends PrettyPrinterTestCase
 
     public function testWithMethodAttribute(): void
     {
-        $contract = (new Contract('Vendor\Project\MyContract'))
+        $contract = new Contract('Vendor\Project\MyContract')
             ->addMethod(
-                (new Method('list'))
+                new Method('list')
                 ->addAttribute(new Attribute('Deprecated')),
             )
         ;

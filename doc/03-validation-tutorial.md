@@ -12,6 +12,8 @@ at checking syntax errors and the like:
 * Contract Methods cannot be final
 * Contract Methods cannot be static
 * Contract Methods cannot have a body
+* Contract Properties can only be public, must have hooks, cannot be final
+* Contract Property hooks cannot have a body
 * Enum backing type can only be int or string
 * Enum Case values must match the backing type
 * Enum cannot have methods reserved by PHP (e.g. `__construct`, `cases`)
@@ -27,15 +29,24 @@ at checking syntax errors and the like:
 * Object Argument can only default to null, a new object, an enum case or a constant
 * Only Arguments can be callable (Constants, Properties and promoted Arguments cannot)
 * Only constructor can have promoted Arguments
+* Property can only have one `get` and one `set` hook
+* Property cannot be both final and private
+* Property with a set visibility must have a type
+* Property with hooks cannot be readonly, nor static
+* Property with hooks that don't use its value cannot have a default value,
+  nor a set visibility if it only has a `get` hook
 * Readonly Argument must have a type
 * Readonly Object can only extend a readonly Object (and the other way around)
 * Readonly Object can only use traits with readonly properties
+* Readonly Object Properties cannot have hooks
 * Readonly Object Properties cannot be static
 * Readonly Object Properties cannot have a default value
 * Readonly Object Properties must have a type
 * Readonly Property cannot be static
 * Readonly Property cannot have a default value
 * Readonly Property must have a type
+* Set visibility cannot be wider than the visibility (e.g. `private public(set)`)
+* Static Property cannot have a set visibility
 * Type cannot be redundant (e.g. `bool|true`, `?mixed`)
 * Types `never`, `static` and `void` can only be used as return types
   (except `static`, which Constants can also have)

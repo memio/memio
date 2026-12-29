@@ -42,7 +42,7 @@ class MethodCollectionTest extends PrettyPrinterTestCase
     public function testThreeMethods(): void
     {
         $methods = [
-            (new Method('__construct'))
+            new Method('__construct')
                 ->addArgument(new Argument('DateTime', 'dateTime'))
                 ->addArgument(new Argument('ArrayObject', 'arrayObject')),
             new Method('getDateTime'),

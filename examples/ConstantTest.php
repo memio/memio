@@ -64,7 +64,7 @@ class ConstantTest extends PrettyPrinterTestCase
 
     public function testVisibility(): void
     {
-        $model = (new Constant('LIMIT', '10'))->makePrivate();
+        $model = new Constant('LIMIT', '10')->makePrivate();
 
         $generatedCode = $this->prettyPrinter->generateCode($model);
 
@@ -73,7 +73,7 @@ class ConstantTest extends PrettyPrinterTestCase
 
     public function testFinal(): void
     {
-        $model = (new Constant('LIMIT', '10'))->makeFinal()->makePublic();
+        $model = new Constant('LIMIT', '10')->makeFinal()->makePublic();
 
         $generatedCode = $this->prettyPrinter->generateCode($model);
 
@@ -82,7 +82,7 @@ class ConstantTest extends PrettyPrinterTestCase
 
     public function testType(): void
     {
-        $model = (new Constant('LIMIT', '10'))->makePublic()->setType('int');
+        $model = new Constant('LIMIT', '10')->makePublic()->setType('int');
 
         $generatedCode = $this->prettyPrinter->generateCode($model);
 
@@ -91,7 +91,7 @@ class ConstantTest extends PrettyPrinterTestCase
 
     public function testNullableType(): void
     {
-        $model = (new Constant('DEFAULT_CLOCK', 'null'))->setType('?Vendor\Project\Clock');
+        $model = new Constant('DEFAULT_CLOCK', 'null')->setType('?Vendor\Project\Clock');
 
         $generatedCode = $this->prettyPrinter->generateCode($model);
 

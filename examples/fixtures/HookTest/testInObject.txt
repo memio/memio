@@ -1,0 +1,17 @@
+class User
+{
+    private int $id;
+    public string $name {
+        get {
+            return ucfirst($this->name);
+        }
+        set {
+            $this->name = trim($value);
+        }
+    }
+
+    public function rename()
+    {
+    }
+}
+

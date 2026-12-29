@@ -55,7 +55,7 @@ class ArgumentTest extends PrettyPrinterTestCase
 
     public function testDefaultNullValueForObject(): void
     {
-        $argument = (new Argument('DateTime', 'dateTime'))
+        $argument = new Argument('DateTime', 'dateTime')
             ->setDefaultValue('null')
         ;
 
@@ -66,7 +66,7 @@ class ArgumentTest extends PrettyPrinterTestCase
 
     public function testDefaultStringValueForObject(): void
     {
-        $argument = (new Argument('string', 'status'))
+        $argument = new Argument('string', 'status')
             ->setDefaultValue('"A"')
         ;
 
@@ -77,7 +77,7 @@ class ArgumentTest extends PrettyPrinterTestCase
 
     public function testDefaultConstantValueForObject(): void
     {
-        $argument = (new Argument('string', 'status'))
+        $argument = new Argument('string', 'status')
             ->setDefaultValue('self::DEFAULT_STATUS')
         ;
 
@@ -106,7 +106,7 @@ class ArgumentTest extends PrettyPrinterTestCase
 
     public function testVariadic(): void
     {
-        $argument = (new Argument('string', 'names'))
+        $argument = new Argument('string', 'names')
             ->makeVariadic()
         ;
 
@@ -117,7 +117,7 @@ class ArgumentTest extends PrettyPrinterTestCase
 
     public function testDefaultValueZero(): void
     {
-        $argument = (new Argument('int', 'offset'))
+        $argument = new Argument('int', 'offset')
             ->setDefaultValue('0')
         ;
 
@@ -128,7 +128,7 @@ class ArgumentTest extends PrettyPrinterTestCase
 
     public function testReadonly(): void
     {
-        $model = (new Argument('int', 'id'))->makePrivate()->makeReadonly();
+        $model = new Argument('int', 'id')->makePrivate()->makeReadonly();
 
         $generatedCode = $this->prettyPrinter->generateCode($model);
 
@@ -146,7 +146,7 @@ class ArgumentTest extends PrettyPrinterTestCase
 
     public function testDefaultNewObject(): void
     {
-        $model = (new Argument('Vendor\Project\Clock', 'clock'))->setDefaultValue('new Clock()');
+        $model = new Argument('Vendor\Project\Clock', 'clock')->setDefaultValue('new Clock()');
 
         $generatedCode = $this->prettyPrinter->generateCode($model);
 
@@ -155,7 +155,7 @@ class ArgumentTest extends PrettyPrinterTestCase
 
     public function testDefaultEnumCase(): void
     {
-        $model = (new Argument('Vendor\Project\Status', 'status'))->setDefaultValue('Status::Draft');
+        $model = new Argument('Vendor\Project\Status', 'status')->setDefaultValue('Status::Draft');
 
         $generatedCode = $this->prettyPrinter->generateCode($model);
 
@@ -178,5 +178,14 @@ class ArgumentTest extends PrettyPrinterTestCase
         $generatedCode = $this->prettyPrinter->generateCode($model);
 
         $this->assertSame('null $nothing', $generatedCode);
+    }
+
+    public function testSetVisibility(): void
+    {
+        $model = new Argument('string', 'name')->makePublic()->makePrivateSet();
+
+        $generatedCode = $this->prettyPrinter->generateCode($model);
+
+        $this->assertSame('public private(set) string $name', $generatedCode);
     }
 }

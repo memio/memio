@@ -30,7 +30,7 @@ class PropertyPhpdocTest extends PrettyPrinterTestCase
 
     public function testOneTag(): void
     {
-        $propertyPhpdoc = (new PropertyPhpdoc())
+        $propertyPhpdoc = new PropertyPhpdoc()
             ->setVariableTag(new VariableTag('Memio\Memio\MyClass'))
         ;
 

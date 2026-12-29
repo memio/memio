@@ -33,7 +33,7 @@ class MethodPhpdocTest extends PrettyPrinterTestCase
 
     public function testOneTag(): void
     {
-        $methodPhpdoc = (new MethodPhpdoc())
+        $methodPhpdoc = new MethodPhpdoc()
             ->setApiTag(new ApiTag())
         ;
 
@@ -44,9 +44,9 @@ class MethodPhpdocTest extends PrettyPrinterTestCase
 
     public function testFull(): void
     {
-        $methodPhpdoc = (new MethodPhpdoc())
+        $methodPhpdoc = new MethodPhpdoc()
             ->setDescription(
-                (new Description('Short description'))
+                new Description('Short description')
                 ->addEmptyLine()
                 ->addLine('Longer description'),
             )

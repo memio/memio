@@ -28,7 +28,7 @@ class FullyQualifiedNameTest extends PrettyPrinterTestCase
 
     public function testWithAlias(): void
     {
-        $fullyQualifiedName = (new FullyQualifiedName('\\ArrayObject'))
+        $fullyQualifiedName = new FullyQualifiedName('\\ArrayObject')
             ->setAlias('StdArray')
         ;
 

@@ -17,7 +17,8 @@ In this tutorial, we'll see how to:
 8. Generate Class and Interface
 9. Generate Enum
 10. Generate Trait
-11. Generate File
+11. Generate property hooks
+12. Generate File
 
 ## 1. Generating a chunk of code (e.g. a single argument)
 
@@ -196,7 +197,7 @@ This will output:
 
 Memio assumes a few things by default:
 
-* properties are private, not static, not abstract, not readonly
+* properties are private, not static, not readonly, not final, and have no set visibility
 * constants have no visibility, no type, and are not final
 * methods are public, not static, not abstract, not final
 * classes are not final, not abstract, not readonly
@@ -223,9 +224,17 @@ $readonlyProperty = (new Property('id'))
     ->makeReadonly() // can be cancelled with removeReadonly()
 ;
 
+$propertyWithSetVisibility = (new Property('name'))
+    ->makePublic()
+    ->makePrivateSet() // also available: makePublicSet(), makeProtectedSet() and removeSetVisibility()
+    ->setType('string') // PHP requires properties with a set visibility to have a type
+    ->makeFinal() // can be cancelled with removeFinal()
+;
+
 $promotedArgument = (new Argument('int', 'id'))
     ->makePrivate() // also available: makeProtected(), makePublic() and removeVisibility()
     ->makeReadonly() // can be cancelled with removeReadonly()
+    // makePrivateSet(), makeProtectedSet() and makePublicSet() are also available
 ;
 
 $finalConstant = (new Constant('LIMIT', '10'))
@@ -393,7 +402,68 @@ class User
 > **Note**: Memio doesn't generate `insteadof` and `as`, which PHP provides to
 > resolve conflicts between traits.
 
-## 11. Generating File
+## 11. Generating property hooks
+
+Properties can have `get` and `set` hooks:
+
+```php
+use Memio\Model\Hook;
+
+$user = (new Objekt('Vendor\Project\User'))
+    ->addProperty((new Property('name'))
+        ->makePublic()
+        ->setType('string')
+        ->addHook((new Hook('get'))->setBody('            return ucfirst($this->name);'))
+        ->addHook((new Hook('set'))->setBody('            $this->name = trim($value);'))
+    )
+;
+
+echo $prettyPrinter->generateCode($user);
+```
+
+This will output:
+
+```php
+class User
+{
+    public string $name {
+        get {
+            return ucfirst($this->name);
+        }
+        set {
+            $this->name = trim($value);
+        }
+    }
+}
+```
+
+Interfaces can also have properties, as long as those are public and have hooks:
+
+```php
+$hasName = (new Contract('Vendor\Project\HasName'))
+    ->addProperty((new Property('name'))
+        ->makePublic()
+        ->setType('string')
+        ->addHook(new Hook('get'))
+    )
+;
+
+echo $prettyPrinter->generateCode($hasName);
+```
+
+This will output:
+
+```php
+interface HasName
+{
+    public string $name { get; }
+}
+```
+
+> **Note**: Memio doesn't generate the short form (`get => $this->name;`), nor
+> hooks in promoted arguments, nor abstract properties in classes.
+
+## 12. Generating File
 
 Finally, we can generate a whole `File`:
 

@@ -1,0 +1,10 @@
+interface HasName
+{
+    const MAX_LENGTH = 42;
+
+    public string $fullName { get; }
+    public string $name { get; set; }
+
+    public function rename();
+}
+
