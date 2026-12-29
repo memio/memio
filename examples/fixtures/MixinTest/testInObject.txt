@@ -1,0 +1,8 @@
+class User
+{
+    use HasName;
+    use HasEmail;
+
+    private int $id;
+}
+

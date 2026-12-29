@@ -21,6 +21,7 @@ use Memio\Model\Enum;
 use Memio\Model\EnumCase;
 use Memio\Model\File;
 use Memio\Model\Method;
+use Memio\Model\Mixin;
 use Memio\Model\Objekt;
 use Memio\Model\Property;
 use Memio\Model\Structure;
@@ -93,6 +94,28 @@ class LinterTest extends TestCase
         $this->addToAssertionCount(1);
     }
 
+    public function testValidMixins(): void
+    {
+        $hasName = (new Mixin('Vendor\Project\HasName'))
+            ->addProperty((new Property('name'))->setType('string')->makeReadonly())
+            ->addMethod((new Method('getId'))->makePrivate()->makeAbstract())
+            ->addMethod((new Method('create'))->makeStatic()->makeAbstract())
+        ;
+        $this->linter->validate($this->file($hasName));
+        $this->linter->validate($this->file(
+            (new Objekt('Vendor\Project\MyClass'))
+                ->makeReadonly()
+                ->addMixin($hasName)
+                ->addMixin(new Mixin('Vendor\Project\HasEmail')),
+        ));
+        $this->linter->validate($this->file(
+            (new Enum('Vendor\Project\Status'))
+                ->addMixin((new Mixin('Vendor\Project\HasLabel'))->addMethod(new Method('label'))),
+        ));
+
+        $this->addToAssertionCount(1);
+    }
+
     public function testValidPhp82And83Features(): void
     {
         $this->linter->validate($this->file(
@@ -124,6 +147,7 @@ class LinterTest extends TestCase
     {
         $object = static fn (): Objekt => new Objekt('Vendor\Project\MyClass');
         $enum = static fn (): Enum => new Enum('Vendor\Project\Status');
+        $mixin = static fn (): Mixin => new Mixin('Vendor\Project\HasName');
 
         return [
             'untyped readonly property' => [$object()->addProperty((new Property('id'))->makeReadonly())],
@@ -142,6 +166,8 @@ class LinterTest extends TestCase
             'redundant property type' => [$object()->addProperty((new Property('isEnabled'))->setType('bool|true'))],
             'redundant argument type' => [$object()->addMethod((new Method('enable'))->addArgument(new Argument('?null', 'isEnabled')))],
             'untyped property in readonly class' => [$object()->makeReadonly()->addProperty(new Property('id'))],
+            'readonly property with a default value' => [$object()->addProperty((new Property('limit'))->setType('int')->makeReadonly()->setDefaultValue('10'))],
+            'property with a default value in readonly class' => [$object()->makeReadonly()->addProperty((new Property('limit'))->setType('int')->setDefaultValue('10'))],
             'static property in readonly class' => [$object()->makeReadonly()->addProperty((new Property('id'))->setType('int')->makeStatic())],
             'readonly class with a parent that is not readonly' => [$object()->makeReadonly()->extend(new Objekt('Vendor\Project\MyParent'))],
             'float enum' => [$enum()->setBackingType('float')],
@@ -150,6 +176,15 @@ class LinterTest extends TestCase
             'duplicated enum case' => [$enum()->addCase(new EnumCase('Draft'))->addCase(new EnumCase('Draft'))],
             'enum constructor' => [$enum()->addMethod(new Method('__construct'))],
             'abstract enum method' => [$enum()->addMethod((new Method('label'))->makeAbstract())],
+            'enum with a mixin that has a property' => [$enum()->addMixin($mixin()->addProperty(new Property('name')))],
+            'enum with the same mixin twice' => [$enum()->addMixin($mixin())->addMixin($mixin())],
+            'class with the same mixin twice' => [$object()->addMixin($mixin())->addMixin($mixin())],
+            'readonly class with a mixin that has a property that is not readonly' => [$object()->makeReadonly()->addMixin($mixin()->addProperty((new Property('name'))->setType('string')))],
+            'mixin with the same mixin twice' => [$mixin()->addMixin(new Mixin('Vendor\Project\HasEmail'))->addMixin(new Mixin('Vendor\Project\HasEmail'))],
+            'mixin that uses itself' => [$mixin()->addMixin($mixin())],
+            'duplicated mixin property' => [$mixin()->addProperty(new Property('name'))->addProperty(new Property('name'))],
+            'mixin with a final private constant' => [$mixin()->addConstant((new Constant('LIMIT', '10'))->makePrivate()->makeFinal())],
+            'mixin with an abstract method that has a body' => [$mixin()->addMethod((new Method('getName'))->makeAbstract()->setBody('        return $this->name;'))],
         ];
     }
 
