@@ -1,10 +1,14 @@
 # CHANGELOG
 
-## 4.3.0: traits
+## 4.3.0: PHP 8.3 requirement, traits
+
+Dropped support for PHP <8.3
 
 * added traits with the `Mixin` model, which classes, enums and other traits can use with `addMixin()`
   (via memio/model and memio/twig-template-engine)
 * wired the constraints for traits (via memio/linter)
+* `readonly` properties with a default value are now rejected, because PHP 8.3 doesn't allow them (via memio/linter)
+* upgraded dev tooling to PHP 8.3 rules
 
 ## 4.2.0: PHP 8.2 requirement, readonly classes and typed constants
 

@@ -166,6 +166,8 @@ class LinterTest extends TestCase
             'redundant property type' => [$object()->addProperty((new Property('isEnabled'))->setType('bool|true'))],
             'redundant argument type' => [$object()->addMethod((new Method('enable'))->addArgument(new Argument('?null', 'isEnabled')))],
             'untyped property in readonly class' => [$object()->makeReadonly()->addProperty(new Property('id'))],
+            'readonly property with a default value' => [$object()->addProperty((new Property('limit'))->setType('int')->makeReadonly()->setDefaultValue('10'))],
+            'property with a default value in readonly class' => [$object()->makeReadonly()->addProperty((new Property('limit'))->setType('int')->setDefaultValue('10'))],
             'static property in readonly class' => [$object()->makeReadonly()->addProperty((new Property('id'))->setType('int')->makeStatic())],
             'readonly class with a parent that is not readonly' => [$object()->makeReadonly()->extend(new Objekt('Vendor\Project\MyParent'))],
             'float enum' => [$enum()->setBackingType('float')],

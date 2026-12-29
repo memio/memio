@@ -31,8 +31,10 @@ at checking syntax errors and the like:
 * Readonly Object can only extend a readonly Object (and the other way around)
 * Readonly Object can only use traits with readonly properties
 * Readonly Object Properties cannot be static
+* Readonly Object Properties cannot have a default value
 * Readonly Object Properties must have a type
 * Readonly Property cannot be static
+* Readonly Property cannot have a default value
 * Readonly Property must have a type
 * Type cannot be redundant (e.g. `bool|true`, `?mixed`)
 * Types `never`, `static` and `void` can only be used as return types

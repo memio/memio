@@ -25,10 +25,10 @@
     "require": {
         "memio/linter": "^4.3",
         "memio/model": "^4.3",
-        "memio/pretty-printer": "^4.2",
+        "memio/pretty-printer": "^4.3",
         "memio/twig-template-engine": "^4.3",
         "memio/validator": "^4.3",
-        "php": "^8.2"
+        "php": "^8.3"
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.88",
