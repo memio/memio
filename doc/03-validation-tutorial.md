@@ -34,13 +34,13 @@ at checking syntax errors and the like:
 * Types `never`, `static` and `void` can only be used as return types
   (except `static`, which Constants can also have)
 
-Here's how to ue the linter:
+Here's how to use the linter:
 
 ```php
 use Memio\Memio\Config\Build;
 use Memio\Model\Method;
 
-(new Method('myMethod'))
+$method = (new Method('myMethod'))
     ->makeAbstract()
     ->makeFinal()
 ;
@@ -61,15 +61,16 @@ To add new rules to the validator, we first need to create a new `Constraint`:
 namespace Vendor\Project\Validator\Constraint;
 
 use Memio\Validator\Constraint;
+use Memio\Validator\Violation;
 use Memio\Validator\Violation\NoneViolation;
 use Memio\Validator\Violation\SomeViolation;
 
 class ArgumentCannotBeScalar implements Constraint
 {
-    public function validate($model)
+    public function validate($model): Violation
     {
-        if (!$model->isObject()) {
-            return new SomeViolation(sprintf('Argument "%s" cannot be scalar', $model->getName()));
+        if (in_array($model->type->name, ['bool', 'float', 'int', 'string'], true)) {
+            return new SomeViolation(sprintf('Argument "%s" cannot be scalar', $model->name));
         }
 
         return new NoneViolation();
@@ -117,7 +118,9 @@ Finally, we need to create a validator and register our `ModelValidators` in it:
 
 ```php
 // ...
-//
+
+use Memio\Validator\Validator;
+
 $myValidator = new Validator();
 $myValidator->add($argumentValidator);
 $myValidator->add($collectionValidator);
